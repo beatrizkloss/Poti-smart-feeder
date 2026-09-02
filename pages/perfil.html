@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Perfil e configurações do Poti." />
+    <meta name="theme-color" content="#0d3b3d" />
+    <title>Perfil | Poti</title>
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/css/global.css" />
+    <link rel="stylesheet" href="../assets/css/app.css" />
+    <link rel="stylesheet" href="../assets/css/media-queries.css" />
+  </head>
+  <body class="app-body">
+    <header class="app-header">
+      <div class="container">
+        <a
+          class="site-logo"
+          href="../index.html"
+          aria-label="Poti, página inicial"
+        >
+          <img src="../assets/images/logo-poti.svg" alt="Poti" />
+        </a>
+        <nav class="app-nav" aria-label="Navegação da área do usuário">
+          <ul class="nav-list">
+            <li><a href="../index.html">Início</a></li>
+            <li><a href="dashboard.html">Ração</a></li>
+            <li><a href="camera.html">Câmera</a></li>
+            <li><a aria-current="page" href="perfil.html">Perfil</a></li>
+          </ul>
+        </nav>
+        <a
+          class="button button-secondary logout"
+          data-logout
+          href="../index.html"
+          >Sair</a
+        >
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="container profile-container">
+        <section class="page-header profile-page-header">
+          <div>
+            <p class="section-label">Minha conta</p>
+            <h1>Perfil</h1>
+          </div>
+        </section>
+
+        <section class="profile-summary" aria-labelledby="profile-name">
+          <div class="profile-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 8a7 7 0 0 0-14 0"
+              />
+            </svg>
+          </div>
+          <div class="profile-identity">
+            <h2 id="profile-name" data-user-name>Carregando…</h2>
+            <p data-user-email>Carregando…</p>
+          </div>
+          <button class="button button-secondary" type="button" disabled>
+            Editar perfil
+          </button>
+        </section>
+
+        <div class="profile-content">
+          <section class="account-card" aria-labelledby="poti-title">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">Dispositivo</p>
+                <h2 id="poti-title">Meu Poti</h2>
+              </div>
+              <span class="device-dot" aria-hidden="true"></span>
+            </div>
+            <dl class="profile-data">
+              <div>
+                <dt>Código</dt>
+                <dd data-device-code>Carregando…</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd data-device-status>Aguardando conexão</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="account-card pets-card" aria-labelledby="pets-title">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">Companheiros</p>
+                <h2 id="pets-title">Meus pets</h2>
+              </div>
+              <button class="button button-primary" type="button" disabled>
+                Adicionar pet
+              </button>
+            </div>
+            <div class="pets-empty">
+              <span aria-hidden="true">♡</span>
+              <div>
+                <strong>Nenhum pet cadastrado</strong>
+                <p>Você poderá cadastrar até 2 pets.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="../assets/js/script.js"></script>
+  </body>
+</html>

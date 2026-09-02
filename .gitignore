@@ -1,0 +1,23 @@
+# Variáveis de ambiente e credenciais privadas
+.env
+.env.*
+!.env.example
+assets/js/firebase-config.js
+*service-account*.json
+*-firebase-adminsdk-*.json
+*.pem
+*.key
+
+# Dependências, builds e arquivos temporários
+node_modules/
+dist/
+build/
+.firebase/
+firebase-debug.log*
+npm-debug.log*
+
+# Arquivos do sistema e do editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

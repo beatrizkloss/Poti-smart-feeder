@@ -1,0 +1,488 @@
+.app-body {
+  background: #f3f0e7;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(13, 59, 61, 0.1);
+  background: rgba(255, 249, 236, 0.94);
+  backdrop-filter: blur(18px);
+}
+
+.app-header .container {
+  min-height: 76px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2rem;
+}
+
+.app-nav {
+  justify-self: center;
+}
+
+.logout {
+  min-height: 40px;
+  padding-block: 0.55rem;
+}
+
+.app-main {
+  padding: 54px 0 80px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.2rem;
+}
+
+.page-header h1 {
+  margin-bottom: 0.5rem;
+  color: var(--petrol);
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+}
+
+.page-header p:last-child {
+  margin: 0;
+}
+
+.device-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.status-indicator,
+.device-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #b4a98b;
+  box-shadow: 0 0 0 5px rgba(180, 169, 139, 0.15);
+}
+
+.device-status.is-online {
+  color: var(--success);
+}
+
+.device-status.is-online .status-indicator {
+  background: var(--success);
+}
+
+/* Página de ração */
+.ration-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 1rem;
+}
+
+.serve-card {
+  min-height: 390px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(1.8rem, 4vw, 3rem);
+  border-radius: var(--radius-lg);
+  background: var(--petrol);
+  color: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+
+.serve-card .eyebrow {
+  color: var(--butter);
+}
+
+.serve-card h2 {
+  margin: 1rem 0 0.8rem;
+  color: var(--white);
+  font-size: clamp(2.3rem, 4vw, 3.6rem);
+}
+
+.serve-card > div > p:last-child {
+  max-width: 350px;
+  margin: 0;
+  color: #bad0cf;
+}
+
+.feed-action {
+  display: grid;
+  justify-items: center;
+}
+
+.dispense-button {
+  width: 210px;
+  height: 210px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: 0;
+  border: 8px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: #e64c45;
+  color: var(--white);
+  box-shadow:
+    0 0 0 13px rgba(230, 76, 69, 0.14),
+    0 22px 45px rgba(0, 0, 0, 0.23);
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+
+.dispense-button:not(:disabled):hover {
+  transform: scale(1.03);
+}
+
+.dispense-button:disabled {
+  cursor: not-allowed;
+}
+
+.dispense-icon {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.dispense-button strong {
+  font-family: "Fraunces", serif;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.dispense-button small {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.control-help {
+  max-width: 230px;
+  margin: 1.25rem 0 0;
+  color: #b8cccb;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.weight-card {
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+  border: 1px solid rgba(13, 59, 61, 0.1);
+  border-radius: var(--radius-lg);
+  background: var(--butter);
+  box-shadow: var(--shadow-sm);
+}
+
+.weight-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  margin-bottom: auto;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--petrol);
+  font-size: 2rem;
+}
+
+.weight-card p {
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.weight-card strong {
+  color: var(--petrol);
+  font-family: "Fraunces", serif;
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.weight-card small {
+  margin-top: 0.6rem;
+  color: var(--ink-soft);
+}
+
+.ration-section,
+.camera-card,
+.profile-summary,
+.account-card {
+  margin-top: 1rem;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid rgba(13, 59, 61, 0.1);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.ration-section h2,
+.camera-card h2,
+.account-card h2 {
+  margin: 0.3rem 0;
+  color: var(--petrol);
+  font-size: 1.8rem;
+}
+
+.schedule-section,
+.section-row,
+.schedule-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.schedule-section p {
+  margin: 0;
+}
+
+.schedule-action span {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.schedule-action button:disabled,
+.profile-summary button:disabled,
+.pets-card button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  padding: 2.8rem 1rem 1.8rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.empty-icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.8rem;
+  border-radius: 16px;
+  background: var(--cream);
+  color: var(--coral-dark);
+  font-size: 1.4rem;
+}
+
+.empty-state h3 {
+  margin-bottom: 0.3rem;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.history-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+}
+
+.history-table th,
+.history-table td {
+  padding: 0.95rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.history-table th {
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+/* Página da câmera */
+.camera-container {
+  max-width: 1020px;
+}
+
+.camera-card {
+  margin-top: 0;
+}
+
+.camera-card-heading,
+.card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.camera-card-heading p {
+  margin: 0;
+}
+
+.camera-offline {
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  background: #f8e7e2;
+  color: #a9443c;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.camera-frame {
+  aspect-ratio: 16 / 9;
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.45rem;
+  margin-top: 1.5rem;
+  border-radius: 18px;
+  background: #092e30;
+  color: var(--white);
+  text-align: center;
+}
+
+.camera-frame strong {
+  font-size: 1rem;
+}
+
+.camera-frame span:last-child {
+  color: #a9c2c1;
+  font-size: 0.82rem;
+}
+
+.camera-placeholder-icon {
+  margin-bottom: 0.5rem;
+  color: var(--coral);
+  font-size: 3.5rem;
+}
+
+/* Página de perfil */
+.profile-container {
+  max-width: 1020px;
+}
+
+.profile-page-header {
+  margin-bottom: 1.3rem;
+}
+
+.profile-summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.3rem;
+  margin-top: 0;
+}
+
+.profile-avatar {
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--petrol-light);
+  color: var(--petrol);
+}
+
+.profile-avatar svg {
+  width: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.profile-identity h2 {
+  margin: 0 0 0.2rem;
+  color: var(--petrol);
+  font-size: 1.8rem;
+}
+
+.profile-identity p {
+  margin: 0;
+}
+
+.profile-content {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 1rem;
+}
+
+.card-heading h2 {
+  margin-top: 0.2rem;
+}
+
+.device-dot {
+  margin: 0.8rem 0.4rem 0 0;
+}
+
+.profile-data {
+  margin: 1.5rem 0 0;
+}
+
+.profile-data > div {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.profile-data dt {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.profile-data dd {
+  margin: 0;
+  color: var(--petrol);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.pets-empty {
+  min-height: 145px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1.2rem;
+  border: 1px dashed #aebfba;
+  border-radius: 18px;
+  background: var(--cream);
+}
+
+.pets-empty > span {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--coral-dark);
+  font-size: 1.55rem;
+}
+
+.pets-empty strong {
+  color: var(--petrol);
+}
+
+.pets-empty p {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+}

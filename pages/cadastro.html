@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cadastro de usuário e dispositivo Poti."
+    />
+    <title>Criar conta | Poti</title>
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/css/global.css" />
+    <link rel="stylesheet" href="../assets/css/auth.css" />
+    <link rel="stylesheet" href="../assets/css/media-queries.css" />
+  </head>
+  <body class="auth-body">
+    <div class="auth-shell">
+      <aside class="auth-aside">
+        <a class="site-logo" href="../index.html"
+          ><img src="../assets/images/logo-poti.svg" alt="Poti"
+        /></a>
+        <div class="auth-message">
+          <span>Primeiro passo</span>
+          <h2>Conecte cuidado e rotina.</h2>
+          <p>Crie sua conta para vincular o seu Poti e acessar o painel.</p>
+        </div>
+        <p class="auth-footnote">Tecnologia para cuidar junto.</p>
+      </aside>
+      <main class="auth-main">
+        <section class="auth-section">
+          <a class="back-link" href="../index.html">← Voltar para o início</a>
+          <div class="auth-heading">
+            <h1>Criar conta</h1>
+            <p>Preencha seus dados e o código do seu Poti.</p>
+          </div>
+          <p class="auth-feedback" data-auth-feedback hidden></p>
+          <form
+            class="auth-form"
+            data-auth-form="register"
+            action="#"
+            method="post"
+          >
+            <div class="form-group">
+              <label for="nome">Nome</label
+              ><input
+                type="text"
+                id="nome"
+                name="nome"
+                autocomplete="name"
+                placeholder="Como podemos chamar você?"
+                maxlength="80"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail</label
+              ><input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                placeholder="voce@exemplo.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="senha">Senha</label>
+              <div class="password-field">
+                <input
+                  type="password"
+                  id="senha"
+                  name="senha"
+                  autocomplete="new-password"
+                  minlength="6"
+                  placeholder="Mínimo de 6 caracteres"
+                  required
+                /><button
+                  type="button"
+                  data-password-toggle
+                  aria-controls="senha"
+                  aria-pressed="false"
+                >
+                  Mostrar
+                </button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="confirmar-senha">Confirmar senha</label>
+              <div class="password-field">
+                <input
+                  type="password"
+                  id="confirmar-senha"
+                  name="confirmar-senha"
+                  autocomplete="new-password"
+                  minlength="6"
+                  placeholder="Digite a senha novamente"
+                  required
+                /><button
+                  type="button"
+                  data-password-toggle
+                  aria-controls="confirmar-senha"
+                  aria-pressed="false"
+                >
+                  Mostrar
+                </button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="codigo-produto">Código do dispositivo</label
+              ><input
+                type="text"
+                id="codigo-produto"
+                name="codigo-produto"
+                autocomplete="off"
+                placeholder="Código que acompanha o produto"
+                maxlength="32"
+                required
+              /><small>Você encontrará este código junto ao seu Poti.</small>
+            </div>
+            <button class="button button-primary" type="submit">
+              <span data-button-label data-default-label="Criar minha conta"
+                >Criar minha conta</span
+              ><span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <p class="auth-link">
+            Já possui uma conta? <a href="login.html">Entrar</a>
+          </p>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="../assets/js/script.js"></script>
+  </body>
+</html>

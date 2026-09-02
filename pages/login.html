@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Acesso ao painel Poti." />
+    <title>Entrar | Poti</title>
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/css/global.css" />
+    <link rel="stylesheet" href="../assets/css/auth.css" />
+    <link rel="stylesheet" href="../assets/css/media-queries.css" />
+  </head>
+  <body class="auth-body">
+    <div class="auth-shell">
+      <aside class="auth-aside">
+        <a class="site-logo" href="../index.html"
+          ><img src="../assets/images/logo-poti.svg" alt="Poti"
+        /></a>
+        <div class="auth-message">
+          <span>Bem-vindo de volta</span>
+          <h2>O cuidado continua daqui.</h2>
+          <p>
+            Acesse a rotina alimentar e o estado do seu comedouro em um só
+            lugar.
+          </p>
+        </div>
+        <p class="auth-footnote">Tecnologia para cuidar junto.</p>
+      </aside>
+      <main class="auth-main">
+        <section class="auth-section">
+          <a class="back-link" href="../index.html">← Voltar para o início</a>
+          <div class="auth-heading">
+            <h1>Entrar</h1>
+            <p>Use os dados da sua conta Poti.</p>
+          </div>
+          <p class="auth-feedback" data-auth-feedback hidden></p>
+          <form
+            class="auth-form"
+            data-auth-form="login"
+            action="#"
+            method="post"
+          >
+            <div class="form-group">
+              <label for="email">E-mail</label
+              ><input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                placeholder="voce@exemplo.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="senha">Senha</label>
+              <div class="password-field">
+                <input
+                  type="password"
+                  id="senha"
+                  name="senha"
+                  autocomplete="current-password"
+                  placeholder="Sua senha"
+                  required
+                /><button
+                  type="button"
+                  data-password-toggle
+                  aria-controls="senha"
+                  aria-pressed="false"
+                >
+                  Mostrar
+                </button>
+              </div>
+            </div>
+            <button class="reset-password" data-reset-password type="button">
+              Esqueci minha senha
+            </button>
+            <button class="button button-primary" type="submit">
+              <span data-button-label data-default-label="Acessar painel"
+                >Acessar painel</span
+              ><span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <p class="auth-link">
+            Ainda não possui uma conta? <a href="cadastro.html">Cadastre-se</a>
+          </p>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="../assets/js/script.js"></script>
+  </body>
+</html>

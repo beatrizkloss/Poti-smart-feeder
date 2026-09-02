@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Poti: tecnologia para cuidar da rotina alimentar do seu gato, mesmo quando você não está por perto."
+    />
+    <meta name="theme-color" content="#0d3b3d" />
+    <title>Poti | Cuidado no tempo certo</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/global.css" />
+    <link rel="stylesheet" href="assets/css/landing.css" />
+    <link rel="stylesheet" href="assets/css/media-queries.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="site-logo" href="#inicio" aria-label="Poti, início"
+          ><img src="assets/images/logo-poti.svg" alt="Poti"
+        /></a>
+        <button
+          class="menu-button"
+          type="button"
+          data-menu-button
+          aria-controls="main-menu"
+          aria-expanded="false"
+          aria-label="Abrir menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav
+          class="main-nav"
+          id="main-menu"
+          data-mobile-menu
+          aria-label="Navegação principal"
+        >
+          <ul class="nav-list">
+            <li><a href="#como-funciona">Como funciona</a></li>
+            <li><a href="#recursos">Recursos</a></li>
+            <li><a href="#proposito">Propósito</a></li>
+            <li><a href="#projeto">O projeto</a></li>
+            <li class="mobile-session-link">
+              <a data-home-secondary href="pages/login.html">Entrar</a>
+            </li>
+            <li class="mobile-session-link">
+              <a data-home-account href="pages/cadastro.html">Criar conta</a>
+            </li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a
+            class="button button-ghost"
+            data-home-secondary
+            href="pages/login.html"
+            >Entrar</a
+          >
+          <a
+            class="button button-primary"
+            data-home-account
+            href="pages/cadastro.html"
+            >Criar conta</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="container hero-content">
+          <div class="hero-copy">
+            <p class="hero-kicker"><span></span> Tecnologia que cuida junto</p>
+            <h1>A rotina de quem você ama, <em>no tempo certo.</em></h1>
+            <p class="hero-lead">
+              Cuide da rotina alimentar e acompanhe seu gato perto do comedouro
+              — mesmo quando você não estiver por perto.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="button button-primary"
+                data-home-dashboard-link
+                href="pages/cadastro.html"
+                >Conectar meu Poti <span aria-hidden="true">→</span></a
+              >
+              <a class="text-link" href="#como-funciona"
+                >Descobrir como funciona <span aria-hidden="true">↓</span></a
+              >
+            </div>
+            <div class="hero-notes" aria-label="Diferenciais">
+              <span>Acesse de onde estiver</span><span>Rotina organizada</span
+              ><span>Acompanhamento visual</span>
+            </div>
+          </div>
+
+          <div
+            class="product-stage"
+            aria-label="Espaço reservado para o protótipo do Poti"
+          >
+            <div class="stage-orbit orbit-one"></div>
+            <div class="stage-orbit orbit-two"></div>
+            <span class="stage-tag tag-one">Pensado para gatos</span
+            ><span class="stage-tag tag-two">Balança integrada</span>
+            <div class="prototype-card">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <path
+                  d="M34 49 39 27l17 13h10l17-13 5 22v13"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M26 70h68l-9 24H35z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="5"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M53 60h15"
+                  stroke="currentColor"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <strong>Protótipo em desenvolvimento</strong>
+              <span
+                >A imagem oficial entra aqui quando o produto estiver
+                pronto.</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="Resumo dos recursos">
+        <div class="ticker-track">
+          <span>Pese</span><b>•</b><span>Programe</span><b>•</b
+          ><span>Alimente</span><b>•</b><span>Acompanhe</span><b>•</b
+          ><span>Cuide</span>
+        </div>
+      </section>
+
+      <section class="section how" id="como-funciona">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-label">
+              Simples por fora, inteligente por dentro
+            </p>
+            <h2>Cuidado conectado em três movimentos</h2>
+          </div>
+          <div class="steps">
+            <article class="step-card step-dark">
+              <span class="step-number">01</span>
+              <div class="step-icon">⌁</div>
+              <div class="step-copy">
+                <h3>O Poti percebe</h3>
+                <p>
+                  A balança integrada acompanha a quantidade aproximada de ração
+                  no recipiente.
+                </p>
+              </div>
+            </article>
+            <article class="step-card step-coral">
+              <span class="step-number">02</span>
+              <div class="step-icon">◷</div>
+              <div class="step-copy">
+                <h3>Você decide</h3>
+                <p>
+                  Sirva uma porção pelo painel e organize os melhores horários
+                  para a rotina do seu gato.
+                </p>
+              </div>
+            </article>
+            <article class="step-card step-butter">
+              <span class="step-number">03</span>
+              <div class="step-icon">◎</div>
+              <div class="step-copy">
+                <h3>Vocês seguem juntos</h3>
+                <p>
+                  Consulte registros e acompanhe visualmente a área do comedouro
+                  à distância.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section resources" id="recursos">
+        <div class="container resources-layout">
+          <div class="resources-copy">
+            <p class="section-label">Tudo em um só lugar</p>
+            <h2>Menos preocupação.<br />Mais presença.</h2>
+            <p>
+              Um painel direto para o que realmente importa na rotina alimentar
+              do seu gato.
+            </p>
+            <a
+              href="pages/login.html"
+              class="text-link"
+              data-home-dashboard-link
+              >Entrar para acessar o painel <span aria-hidden="true">→</span></a
+            >
+          </div>
+          <div class="resource-grid">
+            <article class="resource-card featured">
+              <span class="resource-symbol">◉</span>
+              <div>
+                <h3>Ração à distância</h3>
+                <p>Acione a liberação de uma porção diretamente pelo painel.</p>
+              </div>
+            </article>
+            <article class="resource-card">
+              <span class="resource-symbol">◷</span>
+              <div>
+                <h3>Rotina organizada</h3>
+                <p>
+                  Mantenha os horários de alimentação reunidos em um só lugar.
+                </p>
+              </div>
+            </article>
+            <article class="resource-card">
+              <span class="resource-symbol">⌁</span>
+              <div>
+                <h3>Peso acompanhado</h3>
+                <p>Veja a estimativa de ração presente no pote.</p>
+              </div>
+            </article>
+            <article class="resource-card">
+              <span class="resource-symbol">◉</span>
+              <div>
+                <h3>Olhar à distância</h3>
+                <p>Monitore a região do comedouro pela câmera.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section purpose" id="proposito">
+        <div class="container">
+          <div class="purpose-intro">
+            <p class="section-label">Nosso propósito</p>
+            <h2>Tecnologia com afeto e intenção.</h2>
+            <p>
+              O Poti nasce para tornar o cuidado cotidiano mais tranquilo — sem
+              substituir a presença, mas ajudando quando a rotina aperta.
+            </p>
+          </div>
+          <div class="values-grid">
+            <article>
+              <span>Missão</span>
+              <h3>Aproximar tecnologia e cuidado animal.</h3>
+              <p>
+                Criar uma rotina alimentar mais previsível, acessível e
+                consciente.
+              </p>
+            </article>
+            <article>
+              <span>Visão</span>
+              <h3>Ser companhia para quem cuida.</h3>
+              <p>
+                Transformar dados simples em segurança para tutores e bem-estar
+                para pets.
+              </p>
+            </article>
+            <article>
+              <span>Valores</span>
+              <h3>Simplicidade, responsabilidade e afeto.</h3>
+              <p>
+                Projetar com transparência, respeito aos animais e foco no que é
+                útil.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section project" id="projeto">
+        <div class="container project-card">
+          <div>
+            <p class="section-label">Primeiros passos</p>
+            <h2>Conectar é simples.</h2>
+          </div>
+          <div>
+            <p>
+              Crie sua conta, informe o código que acompanha o produto e acesse
+              o painel. Depois de conectado, o Poti fica pronto para fazer parte
+              da rotina alimentar do seu gato.
+            </p>
+            <div class="tech-list">
+              <span>1. Crie sua conta</span><span>2. Vincule o Poti</span
+              ><span>3. Acesse o painel</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-about">
+            <a
+              class="footer-brand"
+              href="#inicio"
+              aria-label="Poti, voltar ao início"
+              ><img src="assets/images/favicon.svg" alt="" /><strong
+                >poti</strong
+              ></a
+            >
+            <p>Tecnologia para acompanhar a alimentação do seu gato.</p>
+          </div>
+
+          <nav class="footer-column" aria-label="Links do produto">
+            <h3>Produto</h3>
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#recursos">Recursos</a>
+            <a href="#proposito">Nosso propósito</a>
+          </nav>
+
+          <nav class="footer-column" aria-label="Links de ajuda">
+            <h3>Ajuda</h3>
+            <a href="pages/login.html">Acessar conta</a>
+            <a href="pages/cadastro.html">Criar conta</a>
+            <a href="#inicio">Voltar ao início</a>
+          </nav>
+
+          <div class="footer-column">
+            <h3>Redes sociais</h3>
+            <span>Instagram</span>
+            <span>Facebook</span>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 Poti. Todos os direitos reservados.</p>
+          <p>Desenvolvido por Beatriz Kloss.</p>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="assets/js/script.js"></script>
+  </body>
+</html>
