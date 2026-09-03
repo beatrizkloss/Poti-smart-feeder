@@ -363,7 +363,7 @@ const logoutButtons = document.querySelectorAll("[data-logout]");
 const currentPage =
   window.location.pathname.split("/").pop() || "dashboard.html";
 const loginUrl = `login.html?returnTo=${encodeURIComponent(currentPage)}`;
-let inactivityLogout = false;
+let isSigningOut = false;
 let stopProtectedTimer;
 
 function setText(selector, value) {
@@ -394,13 +394,13 @@ async function loadUserProfile(user) {
 if (logoutButtons.length) {
   onAuthStateChanged(auth, async (user) => {
     if (!user) {
-      if (!inactivityLogout) window.location.replace(loginUrl);
+      if (!isSigningOut) window.location.replace(loginUrl);
       return;
     }
 
     stopProtectedTimer?.();
     stopProtectedTimer = startInactivityTimer(async () => {
-      inactivityLogout = true;
+      isSigningOut = true;
       await signOut(auth);
       window.location.replace(
         `login.html?returnTo=${encodeURIComponent(currentPage)}&motivo=inatividade`,
@@ -414,14 +414,14 @@ if (logoutButtons.length) {
 logoutButtons.forEach((button) => {
   button.addEventListener("click", async (event) => {
     event.preventDefault();
-    if (!auth) return;
-    stopProtectedTimer?.();
+    isSigningOut = true;
     button.setAttribute("aria-busy", "true");
 
     try {
       await signOut(auth);
       window.location.replace("../index.html");
     } catch (error) {
+      isSigningOut = false;
       button.removeAttribute("aria-busy");
       console.error("Não foi possível sair.", error);
     }

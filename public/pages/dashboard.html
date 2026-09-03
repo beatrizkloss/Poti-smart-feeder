@@ -64,17 +64,15 @@
         <section class="feeding-command" aria-label="Controle de alimentação">
           <div class="serve-area">
             <p class="eyebrow">Alimentação manual</p>
-            <form class="feed-action" action="#">
-              <button
-                class="dispense-button"
-                type="button"
-                aria-label="Servir uma porção agora"
-              >
-                <span class="dispense-icon" aria-hidden="true">↓</span>
-                <strong>Servir</strong>
-                <small>agora</small>
-              </button>
-            </form>
+            <button
+              class="dispense-button"
+              type="button"
+              aria-label="Servir uma porção agora"
+            >
+              <span class="dispense-icon" aria-hidden="true">↓</span>
+              <strong>Servir</strong>
+              <small>agora</small>
+            </button>
           </div>
 
           <div class="stock-reading">
@@ -92,17 +90,14 @@
           </div>
         </section>
 
-        <div class="feeding-details">
-          <section aria-labelledby="historico-title">
-            <p class="eyebrow">Atividade</p>
-            <h2 id="historico-title">Histórico</h2>
-            <div class="history-empty">
-              <strong>Ainda não há registros</strong>
-              <p>As porções servidas aparecerão aqui.</p>
-            </div>
-          </section>
-
-        </div>
+        <section class="feeding-history" aria-labelledby="historico-title">
+          <p class="eyebrow">Atividade</p>
+          <h2 id="historico-title">Histórico</h2>
+          <div class="history-empty">
+            <strong>Ainda não há registros</strong>
+            <p>As porções servidas aparecerão aqui.</p>
+          </div>
+        </section>
 
         <div class="table-wrapper" hidden>
           <table class="history-table">

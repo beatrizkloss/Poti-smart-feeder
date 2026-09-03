@@ -147,7 +147,6 @@
   align-items: center;
   overflow: hidden;
   border-radius: var(--radius-md);
-  background: var(--coral);
   box-shadow: var(--shadow-sm);
 }
 
@@ -200,11 +199,6 @@
 .serve-area .eyebrow {
   margin-bottom: 1.2rem;
   color: var(--butter);
-}
-
-.feed-action {
-  display: grid;
-  justify-items: center;
 }
 
 .dispense-button {
@@ -264,13 +258,8 @@
   font-weight: 700;
 }
 
-.feeding-details {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
+.feeding-history {
   margin-top: 2rem;
-}
-.feeding-details > section {
   min-height: 180px;
   padding: 2rem;
   border: 1px solid rgba(13, 59, 61, 0.08);
@@ -278,25 +267,11 @@
   background: var(--white);
   box-shadow: var(--shadow-sm);
 }
-.feeding-details h2 {
+.feeding-history h2 {
   margin: 0.3rem 0;
   color: var(--petrol);
   font-size: 1.8rem;
 }
-.feeding-details section > p:not(.eyebrow) {
-  margin-bottom: 1.4rem;
-}
-.detail-action {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.detail-action span {
-  color: var(--ink-soft);
-  font-size: 0.82rem;
-}
-.detail-action button:disabled,
 .profile-summary button:disabled,
 .pets-card button:disabled {
   cursor: not-allowed;
@@ -304,8 +279,6 @@
 }
 .history-empty {
   margin-top: 1.4rem;
-  padding-top: 0;
-  border-top: 0;
 }
 .history-empty strong {
   color: var(--petrol);
@@ -395,15 +368,8 @@
 
 .schedule-form input,
 .schedule-form select {
-  width: 100%;
-  min-height: 48px;
   display: block;
   margin-top: 0.4rem;
-  padding: 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--white);
-  color: var(--ink);
 }
 
 .schedule-form .button {
