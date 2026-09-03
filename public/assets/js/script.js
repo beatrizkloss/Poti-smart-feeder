@@ -22,13 +22,20 @@ const mobileMenu = document.querySelector("[data-mobile-menu]");
 if (menuButton && mobileMenu) {
   function closeMenu() {
     menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Abrir menu");
     mobileMenu.classList.remove("is-open");
+    document.body.classList.remove("menu-open");
   }
 
   menuButton.addEventListener("click", () => {
     const willOpen = menuButton.getAttribute("aria-expanded") !== "true";
     menuButton.setAttribute("aria-expanded", String(willOpen));
+    menuButton.setAttribute(
+      "aria-label",
+      willOpen ? "Fechar menu" : "Abrir menu",
+    );
     mobileMenu.classList.toggle("is-open", willOpen);
+    document.body.classList.toggle("menu-open", willOpen);
   });
 
   mobileMenu.querySelectorAll("a").forEach((link) => {
@@ -37,6 +44,10 @@ if (menuButton && mobileMenu) {
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeMenu();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 940) closeMenu();
   });
 }
 
@@ -284,6 +295,67 @@ resetButton?.addEventListener("click", async () => {
   } finally {
     resetButton.disabled = false;
   }
+});
+
+// Modal de horários da alimentação
+const scheduleDialog = document.querySelector("[data-schedule-dialog]");
+const openScheduleButton = document.querySelector("[data-open-schedule]");
+const closeScheduleButton = document.querySelector("[data-close-schedule]");
+const scheduleForm = document.querySelector("[data-schedule-form]");
+const scheduleList = document.querySelector("[data-schedule-list]");
+const scheduleEmpty = document.querySelector("[data-schedule-empty]");
+const scheduleSummary = document.querySelector("[data-schedule-summary]");
+
+function updateScheduleSummary() {
+  if (!scheduleList || !scheduleSummary || !scheduleEmpty) return;
+  const total = scheduleList.children.length;
+  scheduleEmpty.hidden = total > 0;
+  scheduleSummary.textContent = total
+    ? `${total} ${total === 1 ? "horário configurado" : "horários configurados"}`
+    : "Defina os horários das refeições";
+}
+
+openScheduleButton?.addEventListener("click", () => {
+  scheduleDialog?.showModal();
+  scheduleForm?.querySelector('input[name="horario"]')?.focus();
+});
+
+closeScheduleButton?.addEventListener("click", () => {
+  scheduleDialog?.close();
+});
+
+scheduleDialog?.addEventListener("click", (event) => {
+  if (event.target === scheduleDialog) scheduleDialog.close();
+});
+
+scheduleForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!scheduleList) return;
+
+  const data = new FormData(scheduleForm);
+  const time = String(data.get("horario") || "");
+  const repeat = String(data.get("repeticao") || "");
+  if (!time) return;
+
+  const item = document.createElement("li");
+  const itemTime = document.createElement("strong");
+  const itemRepeat = document.createElement("span");
+  const removeButton = document.createElement("button");
+
+  itemTime.textContent = time;
+  itemRepeat.textContent = repeat;
+  removeButton.type = "button";
+  removeButton.textContent = "Remover";
+  removeButton.addEventListener("click", () => {
+    item.remove();
+    updateScheduleSummary();
+  });
+
+  item.append(itemTime, itemRepeat, removeButton);
+  scheduleList.append(item);
+  scheduleForm.reset();
+  updateScheduleSummary();
+  scheduleForm.querySelector('input[name="horario"]')?.focus();
 });
 
 // Proteção e dados das páginas internas

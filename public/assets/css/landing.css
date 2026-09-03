@@ -1,3 +1,7 @@
+body {
+  overflow-x: hidden;
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -14,7 +18,7 @@
   gap: 2rem;
 }
 .main-nav {
-  justify-self: center;
+  justify-self: start;
 }
 .menu-button {
   display: none;
@@ -242,124 +246,97 @@
 .how {
   background: var(--white);
 }
-.steps {
+.product-experience {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-}
-.step-card {
-  position: relative;
-  min-height: 330px;
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
-  justify-content: center;
-  padding: 1.7rem;
+  gap: clamp(2.5rem, 7vw, 7rem);
+}
+.product-photo-slot {
+  position: relative;
+  min-height: 540px;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
   overflow: hidden;
-  border-radius: var(--radius-md);
-  text-align: center;
-}
-.step-copy {
-  width: 100%;
-  min-height: 145px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-}
-.step-card h3 {
-  min-height: 3.7rem;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  margin-bottom: 0.55rem;
-  font-family: "Fraunces", serif;
-  font-size: 1.55rem;
-}
-.step-card p {
-  margin-bottom: 0;
-}
-.step-number {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  font-size: 0.78rem;
-  font-weight: 800;
-  opacity: 0.6;
-}
-.step-icon {
-  position: absolute;
-  top: 1.5rem;
-  left: 1.6rem;
-  font-family: "Fraunces", serif;
-  font-size: 4.3rem;
-  line-height: 1;
-}
-.step-dark {
+  border-radius: var(--radius-lg);
   background: var(--petrol);
-  color: var(--white);
 }
-.step-dark p {
-  color: #c7d9d8;
-}
-.step-coral {
+.product-photo-slot::before {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  top: -90px;
+  right: -70px;
+  border-radius: 50%;
   background: var(--coral);
 }
-.step-coral p {
-  color: #5c3029;
-}
-.step-butter {
+.product-photo-slot::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  bottom: -100px;
+  left: -40px;
+  border-radius: 50%;
   background: var(--butter);
 }
-.step-butter p {
-  color: #5a4a23;
-}
-.resources {
-  background: var(--petrol-light);
-}
-.resources-layout {
+.photo-slot-content {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: clamp(2rem, 6vw, 6rem);
-  align-items: center;
+  justify-items: center;
+  gap: 0.65rem;
+  color: var(--white);
+  text-align: center;
 }
-.resources-copy h2 {
+.photo-slot-content img {
+  width: 68px;
+  margin-bottom: 0.5rem;
+}
+.photo-slot-content strong {
+  font-family: "Fraunces", serif;
+  font-size: 1.65rem;
+}
+.photo-slot-content span {
+  max-width: 270px;
+  color: #bfd1d0;
+  font-size: 0.88rem;
+}
+.experience-copy h2 {
+  max-width: 520px;
+  margin-bottom: 2rem;
   color: var(--petrol);
 }
-.resources-copy > p:not(.section-label) {
-  max-width: 420px;
-  margin-bottom: 1.5rem;
-}
-.resource-grid {
+.feature-list article {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.9rem;
+  grid-template-columns: 38px 1fr;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--line);
 }
-.resource-card {
-  min-height: 205px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.5rem;
-  border: 1px solid rgba(13, 59, 61, 0.1);
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.72);
+.feature-list article > span {
+  color: var(--coral-dark);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
 }
-.resource-card.featured {
-  background: var(--petrol);
-  color: var(--white);
-}
-.resource-card.featured p {
-  color: #c7d9d8;
-}
-.resource-symbol {
-  font-size: 2rem;
-  color: var(--coral);
-}
-.resource-card h3 {
+.feature-list h3 {
   margin-bottom: 0.4rem;
+  color: var(--petrol);
+  font-size: 1.12rem;
 }
-.resource-card p {
+.feature-list p {
   margin: 0;
+  font-size: 0.9rem;
+}
+.connection-note {
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+.connection-note p {
+  margin-bottom: 1rem;
   font-size: 0.9rem;
 }
 .purpose {
@@ -405,37 +382,6 @@
   margin: 1rem 0 0.65rem;
   font-family: "Fraunces", serif;
   font-size: 1.45rem;
-}
-.project {
-  padding-top: 0;
-}
-.project-card {
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 4rem;
-  padding: clamp(2rem, 5vw, 4.5rem);
-  border-radius: var(--radius-lg);
-  background: var(--butter);
-}
-.project-card h2 {
-  margin: 0;
-}
-.project-card p {
-  color: #594c2d;
-  font-size: 1.02rem;
-}
-.tech-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.tech-list span {
-  padding: 0.45rem 0.75rem;
-  border: 1px solid rgba(13, 59, 61, 0.22);
-  border-radius: 999px;
-  color: var(--petrol);
-  font-size: 0.78rem;
-  font-weight: 800;
 }
 .site-footer {
   padding: 64px 0 24px;

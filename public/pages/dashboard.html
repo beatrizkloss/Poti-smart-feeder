@@ -46,88 +46,120 @@
             <h1>Ração</h1>
             <p>Sirva uma porção e acompanhe a alimentação do seu pet.</p>
           </div>
-          <div class="device-status is-waiting" data-device-status>
-            <span class="status-indicator" aria-hidden="true"></span>
-            <span>Aguardando conexão</span>
-          </div>
+          <button class="schedule-shortcut" type="button" data-open-schedule>
+            <span class="schedule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 3v3m10-3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v12H4V7a2 2 0 0 1 2-2Z" />
+                <path d="M12 12v3l2 1" />
+              </svg>
+            </span>
+            <span>
+              <strong>Crie sua rotina</strong>
+              <small data-schedule-summary>Defina os horários das refeições</small>
+            </span>
+            <span class="schedule-arrow" aria-hidden="true">→</span>
+          </button>
         </section>
 
-        <section class="ration-overview" aria-label="Controle de alimentação">
-          <article class="serve-card">
-            <div>
-              <p class="eyebrow">Alimentação manual</p>
-              <h2>Servir agora</h2>
-              <p>Libere uma porção padrão com um toque.</p>
-            </div>
+        <section class="feeding-command" aria-label="Controle de alimentação">
+          <div class="serve-area">
+            <p class="eyebrow">Alimentação manual</p>
             <form class="feed-action" action="#">
               <button
                 class="dispense-button"
                 type="button"
-                disabled
-                aria-describedby="feed-help"
+                aria-label="Servir uma porção agora"
               >
                 <span class="dispense-icon" aria-hidden="true">↓</span>
                 <strong>Servir</strong>
-                <small>uma porção</small>
+                <small>agora</small>
               </button>
-              <p id="feed-help" class="control-help">
-                Disponível quando o Poti estiver conectado.
-              </p>
             </form>
-          </article>
-
-          <article class="weight-card">
-            <div class="weight-icon" aria-hidden="true">⌁</div>
-            <p>Ração no pote</p>
-            <strong data-feed-weight>—</strong>
-            <small data-feed-weight-state>Aguardando leitura da balança</small>
-          </article>
-        </section>
-
-        <section
-          class="ration-section schedule-section"
-          aria-labelledby="programacao-title"
-        >
-          <div>
-            <p class="eyebrow">Rotina</p>
-            <h2 id="programacao-title">Horários</h2>
-            <p data-schedule-empty>Nenhum horário configurado.</p>
           </div>
-          <div class="schedule-action">
-            <span>Próximo horário: <strong data-next-feed>—</strong></span>
-            <button class="button button-secondary" type="button" disabled>
-              Organizar horários
-            </button>
-          </div>
-        </section>
 
-        <section class="ration-section" aria-labelledby="historico-title">
-          <div class="section-row">
-            <div>
-              <p class="eyebrow">Atividade</p>
-              <h2 id="historico-title">Histórico</h2>
+          <div class="stock-reading">
+            <p class="eyebrow">Ração disponível</p>
+            <div class="stock-values">
+              <div>
+                <span>No reservatório</span>
+                <strong data-reservoir-weight>—</strong>
+              </div>
+              <div>
+                <span>No pote</span>
+                <strong data-feed-weight>—</strong>
+              </div>
             </div>
           </div>
-          <div class="empty-state">
-            <span class="empty-icon" aria-hidden="true">↗</span>
-            <h3>Ainda não há registros</h3>
-            <p>As porções servidas aparecerão aqui.</p>
-          </div>
-          <div class="table-wrapper" hidden>
-            <table class="history-table">
-              <thead>
-                <tr>
-                  <th scope="col">Data</th>
-                  <th scope="col">Horário</th>
-                  <th scope="col">Tipo</th>
-                </tr>
-              </thead>
-              <tbody data-history-body></tbody>
-            </table>
-          </div>
         </section>
+
+        <div class="feeding-details">
+          <section aria-labelledby="historico-title">
+            <p class="eyebrow">Atividade</p>
+            <h2 id="historico-title">Histórico</h2>
+            <div class="history-empty">
+              <strong>Ainda não há registros</strong>
+              <p>As porções servidas aparecerão aqui.</p>
+            </div>
+          </section>
+
+        </div>
+
+        <div class="table-wrapper" hidden>
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th scope="col">Data</th>
+                <th scope="col">Horário</th>
+                <th scope="col">Tipo</th>
+              </tr>
+            </thead>
+            <tbody data-history-body></tbody>
+          </table>
+        </div>
       </div>
     </main>
+
+    <dialog class="schedule-dialog" data-schedule-dialog>
+      <div class="schedule-modal">
+        <header>
+          <div>
+            <p class="eyebrow">Rotina alimentar</p>
+            <h2>Criar horários</h2>
+          </div>
+          <button
+            class="modal-close"
+            type="button"
+            data-close-schedule
+            aria-label="Fechar"
+          >
+            ×
+          </button>
+        </header>
+
+        <form class="schedule-form" data-schedule-form>
+          <label>
+            Horário
+            <input type="time" name="horario" required />
+          </label>
+          <label>
+            Repetir
+            <select name="repeticao">
+              <option>Todos os dias</option>
+              <option>Dias úteis</option>
+              <option>Fim de semana</option>
+            </select>
+          </label>
+          <button class="button button-primary" type="submit">
+            Adicionar horário
+          </button>
+        </form>
+
+        <div class="schedule-list">
+          <p data-schedule-empty>Nenhum horário adicionado.</p>
+          <ul data-schedule-list></ul>
+        </div>
+      </div>
+    </dialog>
     <script type="module" src="../assets/js/script.js"></script>
   </body>
 </html>
