@@ -112,35 +112,12 @@
   transform: translateX(4px);
 }
 
-.device-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.65rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--white);
-  color: var(--ink-soft);
-  font-size: 0.82rem;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.status-indicator,
 .device-dot {
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: #b4a98b;
   box-shadow: 0 0 0 5px rgba(180, 169, 139, 0.15);
-}
-
-.device-status.is-online {
-  color: var(--success);
-}
-
-.device-status.is-online .status-indicator {
-  background: var(--success);
 }
 
 /* Página de ração */
@@ -465,16 +442,6 @@
 
 .camera-card-heading p {
   margin: 0;
-}
-
-.camera-offline {
-  padding: 0.4rem 0.7rem;
-  border-radius: 999px;
-  background: #f8e7e2;
-  color: #a9443c;
-  font-size: 0.72rem;
-  font-weight: 800;
-  white-space: nowrap;
 }
 
 .camera-frame {
