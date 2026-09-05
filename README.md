@@ -1,15 +1,33 @@
 # Poti
 
-Site do comedouro inteligente Poti, desenvolvido com HTML, CSS, JavaScript e
-Firebase.
+O Poti é um comedouro inteligente criado para ajudar tutores a acompanhar e
+controlar a alimentação dos seus animais à distância.
 
-## Configuração do Firebase
+O projeto reúne um dispositivo físico e uma interface web. Pelo site, o usuário
+poderá consultar a quantidade de ração no pote e no reservatório, servir uma
+refeição, organizar horários e acompanhar o animal pela câmera.
 
-1. Crie um aplicativo Web no seu projeto Firebase.
-2. Copie `public/assets/js/firebase-config.example.js` como
-   `public/assets/js/firebase-config.js`.
-3. Substitua os valores de exemplo pelos dados fornecidos pelo Firebase.
+## Funcionalidades
 
-O arquivo `firebase-config.js` é local e não é enviado ao GitHub.
+- Cadastro e login de usuários;
+- Painel de controle da alimentação;
+- Acompanhamento da ração disponível;
+- Histórico de refeições;
+- Organização de horários;
+- Área de câmera;
+- Perfil do usuário e cadastro de pets.
 
-Os arquivos publicados como site ficam na pasta `public`.
+## Tecnologias
+
+- HTML;
+- CSS;
+- JavaScript;
+- Firebase.
+
+## Situação do projeto
+
+O projeto está em desenvolvimento. A interface e a autenticação inicial já
+estão sendo implementadas, enquanto a integração com o comedouro será adicionada
+nas próximas etapas.
+
+Projeto desenvolvido por Beatriz Kloss como Trabalho de Conclusão de Curso.

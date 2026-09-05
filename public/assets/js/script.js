@@ -20,6 +20,8 @@ const menuButton = document.querySelector("[data-menu-button]");
 const mobileMenu = document.querySelector("[data-mobile-menu]");
 
 if (menuButton && mobileMenu) {
+  const menuBreakpoint = mobileMenu.classList.contains("app-nav") ? 760 : 940;
+
   function closeMenu() {
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.setAttribute("aria-label", "Abrir menu");
@@ -47,9 +49,37 @@ if (menuButton && mobileMenu) {
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 940) closeMenu();
+    if (window.innerWidth > menuBreakpoint) closeMenu();
   });
 }
+
+// Lista de interesse da página inicial
+const interestDialog = document.querySelector("[data-interest-dialog]");
+const openInterestButtons = document.querySelectorAll("[data-open-interest]");
+const closeInterestButton = document.querySelector("[data-close-interest]");
+const interestForm = document.querySelector("[data-interest-form]");
+const interestFeedback = document.querySelector("[data-interest-feedback]");
+
+openInterestButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    interestFeedback.textContent = "";
+    interestDialog.showModal();
+  });
+});
+
+closeInterestButton?.addEventListener("click", () => {
+  interestDialog.close();
+});
+
+interestDialog?.addEventListener("click", (event) => {
+  if (event.target === interestDialog) interestDialog.close();
+});
+
+interestForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  interestFeedback.textContent =
+    "O envio será conectado quando as solicitações forem ativadas.";
+});
 
 // Exibir e ocultar senha
 document.querySelectorAll("[data-password-toggle]").forEach((button) => {
@@ -295,67 +325,6 @@ resetButton?.addEventListener("click", async () => {
   } finally {
     resetButton.disabled = false;
   }
-});
-
-// Modal de horários da alimentação
-const scheduleDialog = document.querySelector("[data-schedule-dialog]");
-const openScheduleButton = document.querySelector("[data-open-schedule]");
-const closeScheduleButton = document.querySelector("[data-close-schedule]");
-const scheduleForm = document.querySelector("[data-schedule-form]");
-const scheduleList = document.querySelector("[data-schedule-list]");
-const scheduleEmpty = document.querySelector("[data-schedule-empty]");
-const scheduleSummary = document.querySelector("[data-schedule-summary]");
-
-function updateScheduleSummary() {
-  if (!scheduleList || !scheduleSummary || !scheduleEmpty) return;
-  const total = scheduleList.children.length;
-  scheduleEmpty.hidden = total > 0;
-  scheduleSummary.textContent = total
-    ? `${total} ${total === 1 ? "horário configurado" : "horários configurados"}`
-    : "Defina os horários das refeições";
-}
-
-openScheduleButton?.addEventListener("click", () => {
-  scheduleDialog?.showModal();
-  scheduleForm?.querySelector('input[name="horario"]')?.focus();
-});
-
-closeScheduleButton?.addEventListener("click", () => {
-  scheduleDialog?.close();
-});
-
-scheduleDialog?.addEventListener("click", (event) => {
-  if (event.target === scheduleDialog) scheduleDialog.close();
-});
-
-scheduleForm?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  if (!scheduleList) return;
-
-  const data = new FormData(scheduleForm);
-  const time = String(data.get("horario") || "");
-  const repeat = String(data.get("repeticao") || "");
-  if (!time) return;
-
-  const item = document.createElement("li");
-  const itemTime = document.createElement("strong");
-  const itemRepeat = document.createElement("span");
-  const removeButton = document.createElement("button");
-
-  itemTime.textContent = time;
-  itemRepeat.textContent = repeat;
-  removeButton.type = "button";
-  removeButton.textContent = "Remover";
-  removeButton.addEventListener("click", () => {
-    item.remove();
-    updateScheduleSummary();
-  });
-
-  item.append(itemTime, itemRepeat, removeButton);
-  scheduleList.append(item);
-  scheduleForm.reset();
-  updateScheduleSummary();
-  scheduleForm.querySelector('input[name="horario"]')?.focus();
 });
 
 // Proteção e dados das páginas internas

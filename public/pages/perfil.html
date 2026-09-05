@@ -3,8 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Perfil e configurações do Poti." />
-    <meta name="theme-color" content="#0d3b3d" />
     <title>Perfil | Poti</title>
     <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../assets/css/global.css" />
@@ -21,12 +19,30 @@
         >
           <img src="../assets/images/logo-poti.svg" alt="Poti" />
         </a>
-        <nav class="app-nav" aria-label="Navegação da área do usuário">
+        <button
+          class="menu-button"
+          type="button"
+          data-menu-button
+          aria-controls="app-menu"
+          aria-expanded="false"
+          aria-label="Abrir menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav
+          class="app-nav"
+          id="app-menu"
+          data-mobile-menu
+          aria-label="Navegação da área do usuário"
+        >
           <ul class="nav-list">
             <li><a href="../index.html">Início</a></li>
             <li><a href="dashboard.html">Ração</a></li>
             <li><a href="camera.html">Câmera</a></li>
             <li><a aria-current="page" href="perfil.html">Perfil</a></li>
+            <li class="app-mobile-logout">
+              <a data-logout href="../index.html">Sair</a>
+            </li>
           </ul>
         </nav>
         <a

@@ -39,6 +39,7 @@
           <ul class="nav-list">
             <li><a href="#como-funciona">Como funciona</a></li>
             <li><a href="#proposito">Sobre</a></li>
+            <li><a href="#interesse">Quero meu Poti</a></li>
             <li class="mobile-session-link">
               <a data-home-secondary href="pages/login.html">Entrar</a>
             </li>
@@ -185,12 +186,21 @@
                 <strong>Para começar:</strong> crie sua conta e informe o código
                 do Poti.
               </p>
-              <a
-                class="button button-primary"
-                data-home-dashboard-link
-                href="pages/cadastro.html"
-                >Conectar meu Poti <span aria-hidden="true">→</span></a
-              >
+              <div class="connection-actions">
+                <a
+                  class="button button-primary"
+                  data-home-dashboard-link
+                  href="pages/cadastro.html"
+                  >Conectar meu Poti <span aria-hidden="true">→</span></a
+                >
+                <button
+                  class="button button-secondary"
+                  type="button"
+                  data-open-interest
+                >
+                  Quero meu Poti
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -234,7 +244,91 @@
           </div>
         </div>
       </section>
+
+      <section class="interest-section" id="interesse">
+        <div class="container interest-content">
+          <div>
+            <p class="section-label">Produção sob encomenda</p>
+            <h2>Adquira seu Poti.</h2>
+            <p>
+              O Poti é produzido em pequena escala. Envie uma solicitação para
+              consultar disponibilidade, prazo de confecção e formas de
+              pagamento.
+            </p>
+          </div>
+          <button class="button interest-button" type="button" data-open-interest>
+            Solicitar meu Poti <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
     </main>
+
+    <dialog class="interest-dialog" data-interest-dialog>
+      <div class="interest-modal">
+        <header>
+          <div>
+            <p class="section-label">Solicitação de encomenda</p>
+            <h2>Adquira seu Poti.</h2>
+          </div>
+          <button
+            class="interest-close"
+            type="button"
+            data-close-interest
+            aria-label="Fechar"
+          >
+            ×
+          </button>
+        </header>
+
+        <p class="interest-intro">
+          Envie seus dados para consultar disponibilidade, prazo, valor e forma
+          de pagamento. O preenchimento não confirma a compra.
+        </p>
+
+        <form class="interest-form" data-interest-form>
+          <label>
+            Nome
+            <input type="text" name="nome" autocomplete="name" required />
+          </label>
+          <label>
+            E-mail
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <label>
+            Cidade e estado
+            <input
+              type="text"
+              name="localidade"
+              autocomplete="address-level2"
+              required
+            />
+          </label>
+          <label>
+            Quantidade
+            <input
+              type="number"
+              name="quantidade"
+              min="1"
+              value="1"
+              required
+            />
+          </label>
+          <label>
+            Mensagem <span>(opcional)</span>
+            <textarea name="mensagem" rows="3"></textarea>
+          </label>
+          <button class="button button-primary" type="submit">
+            Enviar solicitação
+          </button>
+          <p
+            class="interest-feedback"
+            data-interest-feedback
+            aria-live="polite"
+          ></p>
+        </form>
+      </div>
+    </dialog>
+
     <footer class="site-footer">
       <div class="container">
         <div class="footer-main">
@@ -254,6 +348,7 @@
             <h3>Produto</h3>
             <a href="#como-funciona">Como funciona</a>
             <a href="#proposito">Nosso propósito</a>
+            <a href="#interesse">Quero meu Poti</a>
             <a href="#inicio">Início</a>
           </nav>
 

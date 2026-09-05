@@ -18,28 +18,7 @@ body {
   gap: 2rem;
 }
 .main-nav {
-  justify-self: start;
-}
-.menu-button {
-  display: none;
-  width: 42px;
-  height: 42px;
-  padding: 10px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-}
-.menu-button span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  margin: 4px 0;
-  border-radius: 2px;
-  background: var(--petrol);
-  transition:
-    transform var(--transition),
-    opacity var(--transition);
+  justify-self: center;
 }
 .header-actions {
   display: flex;
@@ -339,6 +318,11 @@ body {
   margin-bottom: 1rem;
   font-size: 0.9rem;
 }
+.connection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
 .purpose {
   background: var(--cream);
 }
@@ -382,6 +366,114 @@ body {
   margin: 1rem 0 0.65rem;
   font-family: "Fraunces", serif;
   font-size: 1.45rem;
+}
+.interest-section {
+  padding: 3.5rem 0;
+  background: var(--coral);
+}
+.interest-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.interest-content h2 {
+  margin-bottom: 0.65rem;
+  color: var(--petrol);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+.interest-content p:last-child {
+  max-width: 620px;
+  margin: 0;
+  color: var(--petrol);
+}
+.interest-button {
+  flex: 0 0 auto;
+  border-color: var(--petrol);
+  background: var(--petrol);
+  color: var(--white);
+}
+.interest-dialog {
+  width: min(calc(100% - 32px), 580px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--cream);
+  box-shadow: var(--shadow-lg);
+}
+.interest-dialog::backdrop {
+  background: rgba(8, 43, 45, 0.65);
+}
+.interest-modal {
+  padding: 2rem;
+}
+.interest-modal header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.interest-modal h2 {
+  margin-bottom: 0;
+  color: var(--petrol);
+  font-size: 2.25rem;
+}
+.interest-close {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--petrol);
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+.interest-intro {
+  margin: 1rem 0 1.4rem;
+}
+.interest-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.interest-form label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--petrol);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.interest-form label:nth-of-type(5),
+.interest-form .button,
+.interest-feedback {
+  grid-column: 1 / -1;
+}
+.interest-form label span {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+.interest-form input,
+.interest-form textarea {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink);
+  resize: vertical;
+}
+.interest-form input:focus,
+.interest-form textarea:focus {
+  border-color: var(--petrol);
+  outline: 2px solid rgba(13, 59, 61, 0.15);
+}
+.interest-feedback {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--petrol);
+  font-size: 0.85rem;
+  text-align: center;
 }
 .site-footer {
   padding: 64px 0 24px;

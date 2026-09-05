@@ -23,6 +23,10 @@
   justify-self: center;
 }
 
+.app-mobile-logout {
+  display: none;
+}
+
 .logout {
   min-height: 40px;
   padding-block: 0.55rem;
