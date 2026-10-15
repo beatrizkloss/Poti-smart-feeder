@@ -101,19 +101,11 @@
     min-height: 440px;
   }
 
-  .purpose-intro {
+  .about-intro {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
 
-  .interest-content {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .footer-main {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (max-width: 620px) {
@@ -175,11 +167,6 @@
     gap: 3rem;
   }
 
-  .hero-kicker {
-    margin-bottom: 1.1rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-  }
 
   .hero h1 {
     max-width: 100%;
@@ -266,71 +253,42 @@
   }
 
   .experience-copy h2,
-  .purpose-intro h2 {
+  .about-intro h2 {
     font-size: 2.45rem;
-  }
-
-  .connection-actions {
-    flex-direction: column;
   }
 
   .connection-note .button {
     width: 100%;
   }
 
-  .values-grid {
-    grid-template-columns: 1fr;
-  }
-
   .section {
     padding: 64px 0;
   }
 
-  .values-grid article + article {
-    padding-left: 0;
-    border-left: 0;
+  .access-section::before {
+    background: linear-gradient(
+      180deg,
+      rgba(13, 59, 61, 0.05) 20%,
+      rgba(13, 59, 61, 0.4) 45%,
+      rgba(13, 59, 61, 0.95) 75%
+    );
   }
 
-  .values-grid article {
-    padding: 1.5rem 0;
-    border-bottom: 1px solid var(--line);
+  .access-content {
+    min-height: 620px;
+    align-items: end;
   }
 
-  .interest-section {
-    padding: 3rem 0;
+  .access-copy {
+    width: 100%;
+    max-width: none;
+    padding: 2rem 0;
   }
 
-  .interest-button {
+  .access-button {
     width: 100%;
   }
 
-  .interest-modal {
-    padding: 1.35rem;
-  }
-
-  .interest-form {
-    grid-template-columns: 1fr;
-  }
-
-  .interest-form label,
-  .interest-form .button,
-  .interest-feedback {
-    grid-column: 1;
-  }
-
-  .footer-main {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .site-footer {
-    padding-top: 48px;
-  }
-
-  .footer-bottom {
-    align-items: flex-start;
-    flex-direction: column;
-  }
 }
 
 @media (max-width: 390px) {
@@ -342,9 +300,6 @@
     font-size: 2.65rem;
   }
 
-  .hero-kicker {
-    align-items: flex-start;
-  }
 }
 
 /* Login e cadastro */

@@ -53,34 +53,6 @@ if (menuButton && mobileMenu) {
   });
 }
 
-// Lista de interesse da página inicial
-const interestDialog = document.querySelector("[data-interest-dialog]");
-const openInterestButtons = document.querySelectorAll("[data-open-interest]");
-const closeInterestButton = document.querySelector("[data-close-interest]");
-const interestForm = document.querySelector("[data-interest-form]");
-const interestFeedback = document.querySelector("[data-interest-feedback]");
-
-openInterestButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    interestFeedback.textContent = "";
-    interestDialog.showModal();
-  });
-});
-
-closeInterestButton?.addEventListener("click", () => {
-  interestDialog.close();
-});
-
-interestDialog?.addEventListener("click", (event) => {
-  if (event.target === interestDialog) interestDialog.close();
-});
-
-interestForm?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  interestFeedback.textContent =
-    "O envio será conectado quando as solicitações forem ativadas.";
-});
-
 // Exibir e ocultar senha
 document.querySelectorAll("[data-password-toggle]").forEach((button) => {
   const input = document.getElementById(button.getAttribute("aria-controls"));
@@ -123,9 +95,14 @@ function startInactivityTimer(onTimeout) {
 const accountLinks = document.querySelectorAll("[data-home-account]");
 const secondaryLinks = document.querySelectorAll("[data-home-secondary]");
 const dashboardLinks = document.querySelectorAll("[data-home-dashboard-link]");
+const panelLinks = document.querySelectorAll("[data-home-panel-link]");
 let stopHomeTimer;
 
 function updateHomeHeader(user) {
+  panelLinks.forEach((link) => {
+    link.href = user ? "pages/dashboard.html" : "pages/login.html";
+  });
+
   if (user) {
     accountLinks.forEach((link) => {
       link.textContent = "Minha conta";
@@ -138,9 +115,7 @@ function updateHomeHeader(user) {
     });
     dashboardLinks.forEach((link) => {
       link.href = "pages/dashboard.html";
-      link.firstChild.textContent = link.classList.contains("text-link")
-        ? "Acessar minha conta "
-        : "Acessar meu Poti ";
+      link.firstChild.textContent = "Acessar painel ";
     });
     return;
   }

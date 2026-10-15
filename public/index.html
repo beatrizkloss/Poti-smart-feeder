@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Poti: tecnologia para cuidar da rotina alimentar do seu gato, mesmo quando você não está por perto."
+      content="Poti: acompanhamento da ração e controle remoto de um comedouro para gatos."
     />
     <meta name="theme-color" content="#0d3b3d" />
-    <title>Poti | Cuidado no tempo certo</title>
+    <title>Poti | Monitoramento e alimentação</title>
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/global.css" />
-    <link rel="stylesheet" href="assets/css/landing.css" />
+    <link rel="stylesheet" href="assets/css/landing.css?v=2" />
     <link rel="stylesheet" href="assets/css/media-queries.css" />
   </head>
   <body>
@@ -38,8 +38,7 @@
         >
           <ul class="nav-list">
             <li><a href="#como-funciona">Como funciona</a></li>
-            <li><a href="#proposito">Sobre</a></li>
-            <li><a href="#interesse">Quero meu Poti</a></li>
+            <li><a href="#sobre">Sobre</a></li>
             <li class="mobile-session-link">
               <a data-home-secondary href="pages/login.html">Entrar</a>
             </li>
@@ -69,11 +68,10 @@
       <section class="hero" id="inicio">
         <div class="container hero-content">
           <div class="hero-copy">
-            <p class="hero-kicker"><span></span> Tecnologia que cuida junto</p>
             <h1>A rotina de quem você ama, <em>no tempo certo.</em></h1>
             <p class="hero-lead">
-              Cuide da rotina alimentar e acompanhe seu gato perto do comedouro
-              — mesmo quando você não estiver por perto.
+              Acompanhe a disponibilidade de ração e controle o fornecimento
+              pelo Poti mesmo quando estiver fora de casa.
             </p>
             <div class="hero-actions">
               <a
@@ -83,12 +81,12 @@
                 >Conectar meu Poti <span aria-hidden="true">→</span></a
               >
               <a class="text-link" href="#como-funciona"
-                >Descobrir como funciona <span aria-hidden="true">↓</span></a
+                >Como funciona <span aria-hidden="true">↓</span></a
               >
             </div>
-            <div class="hero-notes" aria-label="Diferenciais">
-              <span>Acesse de onde estiver</span><span>Rotina organizada</span
-              ><span>Acompanhamento visual</span>
+            <div class="hero-notes" aria-label="Funções do sistema">
+              <span>Leitura da ração</span><span>Acionamento remoto</span
+              ><span>Registros fotográficos</span>
             </div>
           </div>
 
@@ -98,7 +96,7 @@
           >
             <div class="stage-orbit orbit-one"></div>
             <div class="stage-orbit orbit-two"></div>
-            <span class="stage-tag tag-one">Pensado para gatos</span
+            <span class="stage-tag tag-one">Comedouro para gatos</span
             ><span class="stage-tag tag-two">Balança integrada</span>
             <div class="prototype-card">
               <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -126,8 +124,7 @@
               </svg>
               <strong>Protótipo em desenvolvimento</strong>
               <span
-                >A imagem oficial entra aqui quando o produto estiver
-                pronto.</span
+                >A foto do comedouro será adicionada após a montagem.</span
               >
             </div>
           </div>
@@ -136,9 +133,9 @@
 
       <section class="ticker" aria-label="Resumo dos recursos">
         <div class="ticker-track">
-          <span>Pese</span><b>•</b><span>Programe</span><b>•</b
-          ><span>Alimente</span><b>•</b><span>Acompanhe</span><b>•</b
-          ><span>Cuide</span>
+          <span>Ração no pote</span><b>•</b><span>Reservatório</span><b>•</b
+          ><span>Alimentação</span><b>•</b><span>Fotografias</span><b>•</b
+          ><span>Histórico</span>
         </div>
       </section>
 
@@ -151,227 +148,110 @@
             <div class="photo-slot-content">
               <img src="assets/images/favicon.svg" alt="" />
               <strong>Imagem do Poti</strong>
-              <span>Espaço reservado para uma segunda foto do produto.</span>
+              <span>Espaço reservado para uma foto do comedouro montado.</span>
             </div>
           </div>
 
           <div class="experience-copy">
             <p class="section-label">Como funciona</p>
-            <h2>O essencial, sem complicar.</h2>
+            <h2>O que você pode fazer pelo painel.</h2>
             <div class="feature-list">
               <article>
                 <span>01</span>
                 <div>
-                  <h3>Acompanhe a ração</h3>
-                  <p>Consulte quanto ainda está disponível.</p>
+                  <h3>Verifique a ração disponível</h3>
+                  <p>
+                    Consulte a quantidade no pote e o nível do reservatório.
+                  </p>
                 </div>
               </article>
               <article>
                 <span>02</span>
                 <div>
-                  <h3>Sirva quando precisar</h3>
-                  <p>Libere uma porção pelo painel.</p>
+                  <h3>Sirva pelo painel</h3>
+                  <p>Envie um comando para liberar ração no pote.</p>
                 </div>
               </article>
               <article>
                 <span>03</span>
                 <div>
-                  <h3>Veja os registros</h3>
-                  <p>Consulte as fotos tiradas próximo ao comedouro.</p>
+                  <h3>Consulte os registros</h3>
+                  <p>
+                    Consulte imagens da área do comedouro e o histórico do
+                    sistema.
+                  </p>
                 </div>
               </article>
             </div>
             <div class="connection-note">
               <p>
-                <strong>Para começar:</strong> crie sua conta e informe o código
-                do Poti.
+                Crie sua conta e vincule seu Poti utilizando o código do
+                dispositivo.
               </p>
-              <div class="connection-actions">
-                <a
-                  class="button button-primary"
-                  data-home-dashboard-link
-                  href="pages/cadastro.html"
-                  >Conectar meu Poti <span aria-hidden="true">→</span></a
-                >
-                <button
-                  class="button button-secondary"
-                  type="button"
-                  data-open-interest
-                >
-                  Quero meu Poti
-                </button>
-              </div>
+              <a
+                class="button button-primary"
+                data-home-dashboard-link
+                href="pages/cadastro.html"
+                >Conectar meu Poti <span aria-hidden="true">→</span></a
+              >
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section purpose" id="proposito">
+      <section class="section about" id="sobre">
         <div class="container">
-          <div class="purpose-intro">
-            <p class="section-label">Nosso propósito</p>
-            <h2>Tecnologia com afeto e intenção.</h2>
+          <div class="about-intro">
+            <p class="section-label">Sobre o Poti</p>
+            <h2>Quando o tutor está fora de casa.</h2>
             <p>
-              O Poti nasce para tornar o cuidado cotidiano mais tranquilo — sem
-              substituir a presença, mas ajudando quando a rotina aperta.
+              O Poti foi desenvolvido para ajudar o tutor a verificar se ainda
+              há ração no comedouro e decidir quando fornecer mais durante sua
+              ausência. O dispositivo e a aplicação web fazem parte do mesmo
+              sistema, com acesso pelo navegador.
             </p>
-          </div>
-          <div class="values-grid">
-            <article>
-              <span>Missão</span>
-              <h3>Aproximar tecnologia e cuidado animal.</h3>
-              <p>
-                Criar uma rotina alimentar mais previsível, acessível e
-                consciente.
-              </p>
-            </article>
-            <article>
-              <span>Visão</span>
-              <h3>Ser companhia para quem cuida.</h3>
-              <p>
-                Transformar dados simples em segurança para tutores e bem-estar
-                para pets.
-              </p>
-            </article>
-            <article>
-              <span>Valores</span>
-              <h3>Simplicidade, responsabilidade e afeto.</h3>
-              <p>
-                Projetar com transparência, respeito aos animais e foco no que é
-                útil.
-              </p>
-            </article>
           </div>
         </div>
       </section>
 
-      <section class="interest-section" id="interesse">
-        <div class="container interest-content">
-          <div>
-            <p class="section-label">Produção sob encomenda</p>
-            <h2>Adquira seu Poti.</h2>
+      <section class="access-section">
+        <img
+          class="access-photo"
+          src="assets/images/gatos-poti.jpg"
+          alt="Dois gatos pretos e brancos juntos em uma janela com rede de proteção"
+          loading="lazy"
+          width="1200"
+          height="1600"
+        />
+        <div class="container access-content">
+          <div class="access-copy">
+            <p class="section-label">Área do usuário</p>
+            <h2>Acesse o painel do seu Poti.</h2>
             <p>
-              O Poti é produzido em pequena escala. Envie uma solicitação para
-              consultar disponibilidade, prazo de confecção e formas de
-              pagamento.
+              Entre na sua conta para acompanhar o comedouro e utilizar os
+              recursos de monitoramento e controle.
             </p>
+            <a
+              class="button access-button"
+              data-home-panel-link
+              href="pages/login.html"
+            >
+              Acessar painel <span aria-hidden="true">→</span>
+            </a>
           </div>
-          <button class="button interest-button" type="button" data-open-interest>
-            Solicitar meu Poti <span aria-hidden="true">→</span>
-          </button>
         </div>
       </section>
     </main>
 
-    <dialog class="interest-dialog" data-interest-dialog>
-      <div class="interest-modal">
-        <header>
-          <div>
-            <p class="section-label">Solicitação de encomenda</p>
-            <h2>Adquira seu Poti.</h2>
-          </div>
-          <button
-            class="interest-close"
-            type="button"
-            data-close-interest
-            aria-label="Fechar"
-          >
-            ×
-          </button>
-        </header>
-
-        <p class="interest-intro">
-          Envie seus dados para consultar disponibilidade, prazo, valor e forma
-          de pagamento. O preenchimento não confirma a compra.
-        </p>
-
-        <form class="interest-form" data-interest-form>
-          <label>
-            Nome
-            <input type="text" name="nome" autocomplete="name" required />
-          </label>
-          <label>
-            E-mail
-            <input type="email" name="email" autocomplete="email" required />
-          </label>
-          <label>
-            Cidade e estado
-            <input
-              type="text"
-              name="localidade"
-              autocomplete="address-level2"
-              required
-            />
-          </label>
-          <label>
-            Quantidade
-            <input
-              type="number"
-              name="quantidade"
-              min="1"
-              value="1"
-              required
-            />
-          </label>
-          <label>
-            Mensagem <span>(opcional)</span>
-            <textarea name="mensagem" rows="3"></textarea>
-          </label>
-          <button class="button button-primary" type="submit">
-            Enviar solicitação
-          </button>
-          <p
-            class="interest-feedback"
-            data-interest-feedback
-            aria-live="polite"
-          ></p>
-        </form>
-      </div>
-    </dialog>
-
     <footer class="site-footer">
-      <div class="container">
-        <div class="footer-main">
-          <div class="footer-about">
-            <a
-              class="footer-brand"
-              href="#inicio"
-              aria-label="Poti, voltar ao início"
-              ><img src="assets/images/favicon.svg" alt="" /><strong
-                >poti</strong
-              ></a
-            >
-            <p>Tecnologia para acompanhar a alimentação do seu gato.</p>
-          </div>
-
-          <nav class="footer-column" aria-label="Links do produto">
-            <h3>Produto</h3>
-            <a href="#como-funciona">Como funciona</a>
-            <a href="#proposito">Nosso propósito</a>
-            <a href="#interesse">Quero meu Poti</a>
-            <a href="#inicio">Início</a>
-          </nav>
-
-          <nav class="footer-column" aria-label="Links de ajuda">
-            <h3>Ajuda</h3>
-            <a href="pages/login.html">Acessar conta</a>
-            <a href="pages/cadastro.html">Criar conta</a>
-            <a href="#inicio">Voltar ao início</a>
-          </nav>
-
-          <div class="footer-column">
-            <h3>Redes sociais</h3>
-            <span>Instagram</span>
-            <span>Facebook</span>
-          </div>
-        </div>
-
-        <div class="footer-bottom">
-          <p>© 2026 Poti. Todos os direitos reservados.</p>
-          <p>Desenvolvido por Beatriz Kloss.</p>
-        </div>
+      <div class="container footer-content">
+        <a class="footer-brand" href="#inicio" aria-label="Poti, voltar ao início">
+          <img src="assets/images/favicon.svg" alt="" />
+          <strong>poti</strong>
+        </a>
+        <p>© 2026 Poti · Desenvolvido por Beatriz Kloss.</p>
       </div>
     </footer>
-    <script type="module" src="assets/js/script.js"></script>
+    <script type="module" src="assets/js/script.js?v=2"></script>
   </body>
 </html>
