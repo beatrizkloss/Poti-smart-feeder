@@ -84,11 +84,16 @@
               class="dispense-button"
               type="button"
               aria-label="Servir uma porção agora"
+              data-serve-button
+              disabled
             >
               <span class="dispense-icon" aria-hidden="true">↓</span>
               <strong>Servir</strong>
               <small>agora</small>
             </button>
+            <p class="command-feedback" data-command-feedback role="status" aria-live="polite">
+              Carregando dispositivo…
+            </p>
           </div>
 
           <div class="stock-reading">
@@ -103,39 +108,39 @@
                 <strong data-feed-weight>—</strong>
               </div>
             </div>
+            <p class="reading-time" data-reading-time>Sem leitura do dispositivo.</p>
           </div>
         </section>
 
         <section class="feeding-history" aria-labelledby="historico-title">
           <p class="eyebrow">Atividade</p>
           <h2 id="historico-title">Histórico</h2>
-          <div class="history-empty">
-            <strong>Ainda não há registros</strong>
-            <p>As porções servidas aparecerão aqui.</p>
+          <div class="history-empty" data-history-empty>
+            <strong data-history-message>Carregando histórico…</strong>
+            <p>Somente liberações confirmadas pelo dispositivo aparecerão aqui.</p>
+          </div>
+          <div class="table-wrapper" data-history-table hidden>
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th scope="col">Data</th>
+                  <th scope="col">Horário</th>
+                  <th scope="col">Tipo</th>
+                </tr>
+              </thead>
+              <tbody data-history-body></tbody>
+            </table>
           </div>
         </section>
-
-        <div class="table-wrapper" hidden>
-          <table class="history-table">
-            <thead>
-              <tr>
-                <th scope="col">Data</th>
-                <th scope="col">Horário</th>
-                <th scope="col">Tipo</th>
-              </tr>
-            </thead>
-            <tbody data-history-body></tbody>
-          </table>
-        </div>
       </div>
     </main>
 
-    <dialog class="schedule-dialog" data-schedule-dialog>
+    <dialog class="schedule-dialog" data-schedule-dialog aria-labelledby="schedule-title">
       <div class="schedule-modal">
         <header>
           <div>
             <p class="eyebrow">Rotina alimentar</p>
-            <h2>Criar horários</h2>
+            <h2 id="schedule-title">Criar horários</h2>
           </div>
           <button
             class="modal-close"
@@ -147,6 +152,7 @@
           </button>
         </header>
 
+        <p class="schedule-note">Salve até 6 horários, no fuso de Brasília. A execução automática ainda não está disponível no dispositivo.</p>
         <form class="schedule-form" data-schedule-form>
           <label>
             Horário
@@ -155,15 +161,16 @@
           <label>
             Repetir
             <select name="repeticao">
-              <option>Todos os dias</option>
-              <option>Dias úteis</option>
-              <option>Fim de semana</option>
+              <option value="daily">Todos os dias</option>
+              <option value="weekdays">Dias úteis</option>
+              <option value="weekends">Fim de semana</option>
             </select>
           </label>
-          <button class="button button-primary" type="submit">
+          <button class="button button-primary" type="submit" disabled>
             Adicionar horário
           </button>
         </form>
+        <p class="schedule-note" data-schedule-feedback role="status" aria-live="polite">Carregando configuração…</p>
 
         <div class="schedule-list">
           <p data-schedule-empty>Nenhum horário adicionado.</p>

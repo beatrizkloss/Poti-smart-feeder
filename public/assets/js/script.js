@@ -9,13 +9,12 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 import {
   doc,
-  getDoc,
   serverTimestamp,
   setDoc,
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 import { auth, db } from "./firebase.js";
 
-// Menu da página inicial
+// Menu de navegação
 const menuButton = document.querySelector("[data-menu-button]");
 const mobileMenu = document.querySelector("[data-mobile-menu]");
 
@@ -32,10 +31,7 @@ if (menuButton && mobileMenu) {
   menuButton.addEventListener("click", () => {
     const willOpen = menuButton.getAttribute("aria-expanded") !== "true";
     menuButton.setAttribute("aria-expanded", String(willOpen));
-    menuButton.setAttribute(
-      "aria-label",
-      willOpen ? "Fechar menu" : "Abrir menu",
-    );
+    menuButton.setAttribute("aria-label", willOpen ? "Fechar menu" : "Abrir menu");
     mobileMenu.classList.toggle("is-open", willOpen);
     document.body.classList.toggle("menu-open", willOpen);
   });
@@ -45,18 +41,24 @@ if (menuButton && mobileMenu) {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key === "Escape") {
+      closeMenu();
+    }
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > menuBreakpoint) closeMenu();
+    if (window.innerWidth > menuBreakpoint) {
+      closeMenu();
+    }
   });
 }
 
 // Exibir e ocultar senha
 document.querySelectorAll("[data-password-toggle]").forEach((button) => {
   const input = document.getElementById(button.getAttribute("aria-controls"));
-  if (!input) return;
+  if (!input) {
+    return;
+  }
 
   button.addEventListener("click", () => {
     const showing = input.type === "text";
@@ -151,7 +153,9 @@ if (accountLinks.length) {
 
   secondaryLinks.forEach((link) => {
     link.addEventListener("click", async (event) => {
-      if (!("homeLogout" in link.dataset)) return;
+      if (!("homeLogout" in link.dataset)) {
+        return;
+      }
       event.preventDefault();
       await signOut(auth);
     });
@@ -163,31 +167,27 @@ const authForm = document.querySelector("[data-auth-form]");
 const feedback = document.querySelector("[data-auth-feedback]");
 const submitButton = authForm?.querySelector('button[type="submit"]');
 const resetButton = document.querySelector("[data-reset-password]");
-const allowedDestinations = new Set([
-  "dashboard.html",
-  "camera.html",
-  "perfil.html",
-]);
+let isSubmitting = false;
 const urlParameters = new URLSearchParams(window.location.search);
-const requestedDestination = urlParameters.get("returnTo");
-const destination = allowedDestinations.has(requestedDestination)
-  ? requestedDestination
-  : "dashboard.html";
+let destination = urlParameters.get("returnTo");
+if (!["dashboard.html", "camera.html", "perfil.html"].includes(destination)) {
+  destination = "dashboard.html";
+}
 
 const authMessages = {
   "auth/email-already-in-use": "Este e-mail já está cadastrado.",
   "auth/invalid-email": "Digite um endereço de e-mail válido.",
   "auth/invalid-credential": "E-mail ou senha incorretos.",
   "auth/missing-password": "Digite sua senha.",
-  "auth/too-many-requests":
-    "Muitas tentativas. Aguarde um pouco e tente novamente.",
+  "auth/too-many-requests": "Muitas tentativas. Aguarde um pouco e tente novamente.",
   "auth/weak-password": "Use uma senha com pelo menos 6 caracteres.",
-  "auth/network-request-failed":
-    "Não foi possível conectar. Verifique sua internet.",
+  "auth/network-request-failed": "Não foi possível conectar. Verifique sua internet.",
 };
 
 function showFeedback(message, type = "error") {
-  if (!feedback) return;
+  if (!feedback) {
+    return;
+  }
   feedback.textContent = message;
   feedback.className = `auth-feedback is-${type}`;
   feedback.hidden = false;
@@ -195,7 +195,9 @@ function showFeedback(message, type = "error") {
 }
 
 function setLoading(isLoading) {
-  if (!submitButton) return;
+  if (!submitButton) {
+    return;
+  }
   submitButton.disabled = isLoading;
   submitButton.classList.toggle("is-loading", isLoading);
   const label = submitButton.querySelector("[data-button-label]");
@@ -205,35 +207,36 @@ function setLoading(isLoading) {
 }
 
 function readableError(error) {
-  return (
-    authMessages[error?.code] || "Não foi possível concluir. Tente novamente."
-  );
+  return authMessages[error?.code] || "Não foi possível concluir. Tente novamente.";
 }
 
 if (authForm) {
   if (urlParameters.get("motivo") === "inatividade") {
-    showFeedback(
-      "Sua sessão foi encerrada após 2 minutos sem atividade.",
-      "warning",
-    );
+    showFeedback("Sua sessão foi encerrada após 2 minutos sem atividade.", "warning");
   }
 
   onAuthStateChanged(auth, (user) => {
-    if (user) window.location.replace(destination);
+    // No cadastro, o perfil precisa ser salvo antes de abrir o painel.
+    if (user && !isSubmitting) {
+      window.location.replace(destination);
+    }
   });
 }
 
 authForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (isSubmitting) {
+    return;
+  }
 
   const data = new FormData(authForm);
-  const action = authForm.dataset.authForm;
   const email = String(data.get("email") || "").trim();
   const password = String(data.get("senha") || "");
+  isSubmitting = true;
   setLoading(true);
 
   try {
-    if (action === "login") {
+    if (authForm.dataset.authForm === "login") {
       await signInWithEmailAndPassword(auth, email, password);
       window.location.replace(destination);
       return;
@@ -241,28 +244,24 @@ authForm?.addEventListener("submit", async (event) => {
 
     const name = String(data.get("nome") || "").trim();
     const confirmPassword = String(data.get("confirmar-senha") || "");
-    const deviceCode = String(data.get("codigo-produto") || "")
-      .trim()
-      .toUpperCase();
+
+    if (name.length < 2 || name.length > 80) {
+      showFeedback("Informe um nome entre 2 e 80 caracteres.");
+      return;
+    }
 
     if (password !== confirmPassword) {
       showFeedback("As senhas não coincidem.");
       return;
     }
 
-    const credential = await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password,
-    );
+    const credential = await createUserWithEmailAndPassword(auth, email, password);
 
     try {
       await updateProfile(credential.user, { displayName: name });
       await setDoc(doc(db, "users", credential.user.uid), {
         name,
         email,
-        deviceCode,
-        deviceLinkStatus: "pending",
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
@@ -275,6 +274,7 @@ authForm?.addEventListener("submit", async (event) => {
   } catch (error) {
     showFeedback(readableError(error));
   } finally {
+    isSubmitting = false;
     setLoading(false);
   }
 });
@@ -291,10 +291,7 @@ resetButton?.addEventListener("click", async () => {
   try {
     resetButton.disabled = true;
     await sendPasswordResetEmail(auth, email);
-    showFeedback(
-      "Enviamos as instruções de recuperação para seu e-mail.",
-      "success",
-    );
+    showFeedback("Enviamos as instruções de recuperação para seu e-mail.", "success");
   } catch (error) {
     showFeedback(readableError(error));
   } finally {
@@ -302,47 +299,25 @@ resetButton?.addEventListener("click", async () => {
   }
 });
 
-// Proteção e dados das páginas internas
+// Sessão das páginas internas
 const logoutButtons = document.querySelectorAll("[data-logout]");
-const currentPage =
-  window.location.pathname.split("/").pop() || "dashboard.html";
+const currentPage = window.location.pathname.split("/").pop() || "dashboard.html";
 const loginUrl = `login.html?returnTo=${encodeURIComponent(currentPage)}`;
 let isSigningOut = false;
 let stopProtectedTimer;
 
-function setText(selector, value) {
-  document.querySelectorAll(selector).forEach((element) => {
-    element.textContent = value;
-  });
-}
-
-async function loadUserProfile(user) {
-  setText("[data-user-name]", user.displayName || "");
-  setText("[data-user-email]", user.email || "");
-
-  try {
-    const snapshot = await getDoc(doc(db, "users", user.uid));
-    if (!snapshot.exists()) return;
-    const profile = snapshot.data();
-    setText("[data-user-name]", profile.name || user.displayName || "");
-    setText("[data-user-email]", profile.email || user.email || "");
-    setText(
-      "[data-device-code]",
-      profile.deviceCode || "Nenhum dispositivo vinculado",
-    );
-  } catch (error) {
-    console.error("Não foi possível carregar o perfil.", error);
-  }
-}
-
 if (logoutButtons.length) {
   onAuthStateChanged(auth, async (user) => {
+    stopProtectedTimer?.();
+    stopProtectedTimer = undefined;
+
     if (!user) {
-      if (!isSigningOut) window.location.replace(loginUrl);
+      if (!isSigningOut) {
+        window.location.replace(loginUrl);
+      }
       return;
     }
 
-    stopProtectedTimer?.();
     stopProtectedTimer = startInactivityTimer(async () => {
       isSigningOut = true;
       await signOut(auth);
@@ -350,8 +325,6 @@ if (logoutButtons.length) {
         `login.html?returnTo=${encodeURIComponent(currentPage)}&motivo=inatividade`,
       );
     });
-
-    await loadUserProfile(user);
   });
 }
 

@@ -1,4 +1,3 @@
-// Copie este arquivo como firebase-config.js e use os dados do seu projeto.
 export const firebaseConfig = {
   apiKey: "SUA_API_KEY",
   authDomain: "SEU_PROJETO.firebaseapp.com",

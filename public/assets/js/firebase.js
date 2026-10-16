@@ -5,6 +5,7 @@ import { firebaseConfig } from "./firebase-config.js";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+auth.languageCode = "pt-BR";
 const db = getFirestore(app);
 
 export { auth, db };

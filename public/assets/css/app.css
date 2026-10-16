@@ -203,7 +203,7 @@
     background var(--transition);
 }
 
-.dispense-button:hover {
+.dispense-button:not(:disabled):hover {
   background: var(--coral-dark);
   box-shadow:
     0 0 0 7px rgba(255, 249, 236, 0.24),
@@ -211,7 +211,7 @@
   transform: translateY(-5px) scale(1.02);
 }
 
-.dispense-button:active {
+.dispense-button:not(:disabled):active {
   box-shadow:
     0 0 0 4px rgba(255, 249, 236, 0.2),
     0 10px 18px rgba(86, 42, 29, 0.22);
@@ -237,6 +237,29 @@
 .dispense-button small {
   font-size: 0.8rem;
   font-weight: 700;
+}
+
+.dispense-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.command-feedback {
+  max-width: 240px;
+  margin: 1rem 0 0;
+  color: var(--cream);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.stock-values [data-reservoir-level] {
+  font-size: clamp(1.6rem, 3vw, 2.8rem);
+}
+
+.reading-time {
+  margin: 1rem 0 0;
+  color: var(--petrol);
+  font-size: 0.8rem;
 }
 
 .feeding-history {
@@ -291,7 +314,8 @@
   text-transform: uppercase;
 }
 
-.schedule-dialog {
+.schedule-dialog,
+.profile-dialog {
   width: min(calc(100% - 32px), 520px);
   padding: 0;
   border: 0;
@@ -301,7 +325,8 @@
   box-shadow: var(--shadow-lg);
 }
 
-.schedule-dialog::backdrop {
+.schedule-dialog::backdrop,
+.profile-dialog::backdrop {
   background: rgba(6, 34, 36, 0.58);
   backdrop-filter: blur(3px);
 }
@@ -423,6 +448,10 @@
   font-size: 1.8rem;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* Página da câmera */
 .camera-container {
   max-width: 1020px;
@@ -445,6 +474,7 @@
 }
 
 .camera-frame {
+  position: relative;
   aspect-ratio: 16 / 9;
   min-height: 360px;
   display: grid;
@@ -456,6 +486,22 @@
   background: #092e30;
   color: var(--white);
   text-align: center;
+  overflow: hidden;
+}
+
+.camera-placeholder {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  padding: 1rem;
+}
+
+.camera-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .camera-frame strong {
@@ -588,4 +634,42 @@
 .pets-empty p {
   margin: 0.15rem 0 0;
   font-size: 0.85rem;
+}
+
+.profile-note,
+.schedule-note {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.profile-form label,
+.profile-form input {
+  display: block;
+  width: 100%;
+}
+
+.profile-form input {
+  margin-top: 0.4rem;
+}
+
+.pet-list {
+  padding: 0;
+  list-style: none;
+}
+
+.pet-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.pet-list button {
+  border: 0;
+  background: transparent;
+  color: var(--coral-dark);
+  cursor: pointer;
 }
