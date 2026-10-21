@@ -12,8 +12,9 @@ public/assets/js/firebase-config.js
 # Registro local de desenvolvimento do TCC
 /REGISTRO_DESENVOLVIMENTO_POTI.txt
 
-# Testes locais (não publicados nem versionados)
+# Testes locais
 /tests/
+/hardware/testes/
 
 # Dependências, builds e arquivos temporários
 node_modules/
