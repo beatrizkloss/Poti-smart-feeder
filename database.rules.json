@@ -1,0 +1,164 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['name','email','createdAt','updatedAt']) && ((!data.exists() && newData.child('email').val() === auth.token.email && newData.child('createdAt').val() === now && !newData.child('deviceId').exists()) || (data.exists() && newData.child('email').val() === data.child('email').val() && newData.child('createdAt').val() === data.child('createdAt').val() && newData.child('deviceId').val() === data.child('deviceId').val()))",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 80"
+        },
+        "email": {
+          ".validate": "newData.isString()"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() === now"
+        },
+        "deviceId": {
+          ".validate": "newData.isString()"
+        },
+        "pets": {
+          ".validate": "newData.hasChild('0') && (!newData.hasChild('1') || newData.child('0').val() !== newData.child('1').val())",
+          "$index": {
+            ".validate": "($index === '0' || $index === '1') && newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "devices": {
+      "$device": {
+        "info": {
+          ".read": "(auth != null && auth.uid === root.child('devices').child($device).child('info').child('ownerUid').val()) || (auth != null && auth.uid === root.child('devices').child($device).child('info').child('controllerUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('ownerUid').val()) || (auth != null && auth.uid === root.child('devices').child($device).child('info').child('cameraUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('ownerUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('controllerUid').val())"
+        },
+        "readings": {
+          "current": {
+            ".read": "(auth != null && auth.uid === root.child('devices').child($device).child('info').child('ownerUid').val()) || (auth != null && auth.uid === root.child('devices').child($device).child('info').child('controllerUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('ownerUid').val())",
+            ".write": "(auth != null && auth.uid === root.child('devices').child($device).child('info').child('controllerUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('ownerUid').val()) && newData.exists()",
+            ".validate": "newData.hasChildren(['reservoirLevel','updatedAt'])",
+            "weightGr": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 100000"
+            },
+            "reservoirLevel": {
+              ".validate": "newData.val() === 'full' || newData.val() === 'medium' || newData.val() === 'low' || newData.val() === 'empty' || newData.val() === 'inconsistent'"
+            },
+            "updatedAt": {
+              ".validate": "newData.isNumber() && newData.val() === now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "commands": {
+          "serve": {
+            ".read": "(auth != null && auth.uid === root.child('devices').child($device).child('info').child('ownerUid').val()) || (auth != null && auth.uid === root.child('devices').child($device).child('info').child('controllerUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('ownerUid').val())",
+            ".write": "newData.exists() && (((auth != null && auth.uid === root.child('devices').child($device).child('info').child('ownerUid').val()) && root.child('devices').child($device).child('info').child('controllerUid').isString() && root.child('devices').child($device).child('info').child('controllerUid').val() !== auth.uid && (root.child('devices').child($device).child('readings/current/updatedAt').isNumber() && root.child('devices').child($device).child('readings/current/updatedAt').val() <= now && root.child('devices').child($device).child('readings/current/updatedAt').val() > now - 60000) && newData.child('status').val() === 'pending' && newData.child('requestedBy').val() === auth.uid && newData.child('requestedAt').val() === now && newData.child('requestId').val() !== data.child('requestId').val() && !root.child('devices').child($device).child('feedings').child(newData.child('requestId').val()).exists() && (!data.exists() || data.child('status').val() === 'completed' || data.child('status').val() === 'failed' || (data.child('status').val() === 'pending' && data.child('requestedAt').val() <= now - 30000))) || ((auth != null && auth.uid === root.child('devices').child($device).child('info').child('controllerUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('ownerUid').val()) && newData.child('requestId').val() === data.child('requestId').val() && newData.child('requestedBy').val() === data.child('requestedBy').val() && newData.child('requestedAt').val() === data.child('requestedAt').val() && ((data.child('status').val() === 'pending' && data.child('requestedAt').val() > now - 30000 && data.child('requestedAt').val() <= now && newData.child('status').val() === 'processing') || (data.child('status').val() === 'processing' && (newData.child('status').val() === 'failed' || (newData.child('status').val() === 'completed' && newData.parent().parent().child('feedings').child(data.child('requestId').val()).child('servedAt').val() === now && newData.parent().parent().child('feedings').child(data.child('requestId').val()).child('type').val() === 'manual'))))))",
+            ".validate": "newData.hasChildren(['requestId','requestedBy','requestedAt','updatedAt','status'])",
+            "requestId": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 64"
+            },
+            "requestedBy": {
+              ".validate": "newData.val() === root.child('devices').child($device).child('info').child('ownerUid').val()"
+            },
+            "requestedAt": {
+              ".validate": "newData.isNumber()"
+            },
+            "updatedAt": {
+              ".validate": "newData.isNumber() && newData.val() === now"
+            },
+            "status": {
+              ".validate": "newData.val() === 'pending' || newData.val() === 'processing' || newData.val() === 'completed' || newData.val() === 'failed'"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "settings": {
+          "schedule": {
+            ".read": "(auth != null && auth.uid === root.child('devices').child($device).child('info').child('ownerUid').val()) || (auth != null && auth.uid === root.child('devices').child($device).child('info').child('controllerUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('ownerUid').val())",
+            ".write": "(auth != null && auth.uid === root.child('devices').child($device).child('info').child('ownerUid').val()) && newData.exists()",
+            ".validate": "newData.hasChildren(['timezone','active','updatedAt'])",
+            "timezone": {
+              ".validate": "newData.val() === 'America/Sao_Paulo'"
+            },
+            "active": {
+              ".validate": "newData.isBoolean()"
+            },
+            "updatedAt": {
+              ".validate": "newData.isNumber() && newData.val() === now"
+            },
+            "entries": {
+              ".validate": "newData.hasChild('0') && !newData.hasChild('6')",
+              "$index": {
+                ".validate": "$index.matches(/^[0-5]$/) && newData.hasChildren(['time','repeat']) && (newData.child('repeat').val() !== 'weekly' || newData.child('days').exists())",
+                "time": {
+                  ".validate": "newData.isString() && newData.val().matches(/^([01][0-9]|2[0-3]):[0-5][0-9]$/)"
+                },
+                "repeat": {
+                  ".validate": "newData.val() === 'daily' || newData.val() === 'weekly' || newData.val() === 'weekdays' || newData.val() === 'weekends'"
+                },
+                "days": {
+                  ".validate": "newData.parent().child('repeat').val() === 'weekly' && newData.hasChild('0') && !newData.hasChild('6')",
+                  "$day": {
+                    ".validate": "$day.matches(/^[0-5]$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 6 && newData.val() % 1 === 0"
+                  }
+                },
+                "$other": {
+                  ".validate": false
+                }
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "feedings": {
+          ".read": "(auth != null && auth.uid === root.child('devices').child($device).child('info').child('ownerUid').val()) && query.orderByChild === 'servedAt' && query.limitToLast != null && query.limitToLast <= 4",
+          ".indexOn": [
+            "servedAt"
+          ],
+          "$id": {
+            ".read": "auth != null && auth.uid === root.child('devices').child($device).child('info').child('ownerUid').val()",
+            ".write": "(auth != null && auth.uid === root.child('devices').child($device).child('info').child('controllerUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('ownerUid').val()) && newData.exists() && ((newData.child('type').val() === 'scheduled' && $id.matches(/^auto-[0-9]{12}$/) && (!data.exists() || data.child('type').val() === 'scheduled')) || (!data.exists() && newData.child('type').val() === 'manual' && newData.parent().parent().child('commands/serve/requestId').val() === $id && newData.parent().parent().child('commands/serve/status').val() === 'completed' && newData.parent().parent().child('commands/serve/updatedAt').val() === now))",
+            ".validate": "newData.hasChildren(['type','servedAt'])",
+            "type": {
+              ".validate": "newData.val() === 'manual' || newData.val() === 'scheduled'"
+            },
+            "servedAt": {
+              ".validate": "newData.isNumber() && newData.val() === now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "photos": {
+          "latest": {
+            ".read": "auth != null && auth.uid === root.child('devices').child($device).child('info').child('ownerUid').val()",
+            ".write": "(auth != null && auth.uid === root.child('devices').child($device).child('info').child('cameraUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('ownerUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('controllerUid').val()) && newData.exists() && (!data.exists() || data.child('receivedAt').val() <= now - 30000)",
+            ".validate": "newData.hasChildren(['jpeg','receivedAt'])",
+            "jpeg": {
+              ".validate": "newData.isString() && newData.val().length >= 8 && newData.val().length <= 204800"
+            },
+            "receivedAt": {
+              ".validate": "newData.isNumber() && newData.val() === now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

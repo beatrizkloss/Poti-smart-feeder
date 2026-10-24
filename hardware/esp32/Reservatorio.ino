@@ -2,44 +2,32 @@ int sensorSuperior = 25;
 int sensorIntermediario = 26;
 int sensorInferior = 27;
 
-String nivelReservatorio = "";
+String nivelReservatorio = "inconsistent"; // AO LIGAR, AINDA NÃO EXISTE UM NÍVEL MEDIDO.
 
-void iniciarReservatorio() {
+void iniciarReservatorio() { // CONFIGURA AS TRÊS ENTRADAS DIGITAIS DOS SENSORES.
   pinMode(sensorSuperior, INPUT_PULLUP);
   pinMode(sensorIntermediario, INPUT_PULLUP);
   pinMode(sensorInferior, INPUT_PULLUP);
 }
 
-void lerReservatorio() {
-  int superior = digitalRead(sensorSuperior);
+void lerReservatorio() { // TRANSFORMA AS TRÊS LEITURAS EM UM NÍVEL DE RAÇÃO.
+  int superior = digitalRead(sensorSuperior); // 0 INDICA DETECÇÃO DE RAÇÃO; 1 INDICA AUSÊNCIA.
   int intermediario = digitalRead(sensorIntermediario);
   int inferior = digitalRead(sensorInferior);
 
   if (superior == 0 && intermediario == 0 && inferior == 0) {
-    nivelReservatorio = "full";
+    nivelReservatorio = "full"; // CHEIO: OS TRÊS SENSORES DETECTAM RAÇÃO.
   }
   else if (superior == 1 && intermediario == 0 && inferior == 0) {
-    nivelReservatorio = "medium";
+    nivelReservatorio = "medium"; // MÉDIO: INTERMEDIÁRIO E INFERIOR DETECTAM RAÇÃO.
   }
   else if (superior == 1 && intermediario == 1 && inferior == 0) {
-    nivelReservatorio = "low";
+    nivelReservatorio = "low"; // BAIXO: SOMENTE O SENSOR INFERIOR DETECTA RAÇÃO.
   }
   else if (superior == 1 && intermediario == 1 && inferior == 1) {
-    nivelReservatorio = "empty";
+    nivelReservatorio = "empty"; // VAZIO: NENHUM SENSOR DETECTA RAÇÃO.
   }
   else {
-    nivelReservatorio = "inconsistent";
+    nivelReservatorio = "inconsistent"; // COMBINAÇÃO FORA DA SEQUÊNCIA ESPERADA DE NÍVEIS.
   }
-
-  Serial.print("Superior: ");
-  Serial.print(superior);
-
-  Serial.print(" | Intermediario: ");
-  Serial.print(intermediario);
-
-  Serial.print(" | Inferior: ");
-  Serial.print(inferior);
-
-  Serial.print(" | Nivel: ");
-  Serial.println(nivelReservatorio);
 }

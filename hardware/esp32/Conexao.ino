@@ -1,14 +1,14 @@
-#include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <time.h>
 #include <math.h>
 
-const char* nomeRede = "SEU_WIFI";
+// DADOS DE CONEXÃO
+const char* nomeRede = "SEU_WIFI"; // PREENCHER SOMENTE NA CÓPIA USADA NA PLACA.
 const char* senhaRede = "SUA_SENHA";
 const char* chaveApi = "SUA_API_KEY_FIREBASE";
 const char* emailFirebase = "poti-001@dispositivos.invalid";
 const char* senhaFirebase = "SUA_SENHA_FIREBASE";
-const char* projetoFirebase = "poti-7e899";
+const char* urlBanco = "URL_DO_REALTIME_DATABASE"; // PREENCHER SOMENTE NA CÓPIA USADA NA PLACA.
 
 extern String nivelReservatorio;
 
@@ -19,20 +19,22 @@ WiFiClientSecure conexaoSegura;
 AsyncClientClass clienteFirebase(conexaoSegura);
 UserAuth usuario(chaveApi, emailFirebase, senhaFirebase);
 FirebaseApp firebase;
-Firestore::Documents banco;
+RealtimeDatabase banco;
 
-bool firebaseIniciado = false;
+bool firebaseIniciado = false; // EVITA INICIAR O LOGIN NOVAMENTE EM CADA LOOP.
 bool loginMostrado = false;
-bool envioEmAndamento = false;
+bool envioEmAndamento = false; // EVITA OUTRA CONSULTA ENQUANTO O ENVIO NÃO TERMINOU.
 unsigned long ultimoEnvio = 0;
-const unsigned long intervaloEnvio = 10000;
+const unsigned long intervaloEnvio = 10000; // DEFINE DEZ SEGUNDOS ENTRE OS ENVIOS DAS LEITURAS.
 
-void iniciarWiFi() {
+// WI-FI E RESPOSTAS DO FIREBASE
+void iniciarWiFi() { // INICIA O WI-FI E PREPARA O ACESSO SEGURO AO FIREBASE.
   WiFi.mode(WIFI_STA);
-  WiFi.setAutoReconnect(true);
+  WiFi.setAutoReconnect(true); // TENTA RECONECTAR SE A REDE CAIR.
   WiFi.begin(nomeRede, senhaRede);
+  Serial.println("Conectando ao Wi-Fi...");
 
-  conexaoSegura.setCACertBundle(
+  conexaoSegura.setCACertBundle( // USA CERTIFICADOS PARA VERIFICAR O SERVIDOR HTTPS.
     certificadosInicio,
     certificadosFim - certificadosInicio
   );
@@ -40,15 +42,15 @@ void iniciarWiFi() {
   conexaoSegura.setTimeout(1000);
 }
 
-void resultadoLogin(AsyncResult &resultado) {
+void resultadoLogin(AsyncResult &resultado) { // MOSTRA O ERRO CASO O LOGIN DO COMEDOURO NÃO SEJA ACEITO.
   if (resultado.isError()) {
     Serial.print("Falha no login. Codigo: ");
     Serial.println(resultado.error().code());
   }
 }
 
-void resultadoEnvio(AsyncResult &resultado) {
-  if (resultado.isError()) {
+void resultadoEnvio(AsyncResult &resultado) { // ACOMPANHA A RESPOSTA DO ENVIO DAS LEITURAS.
+  if (resultado.isError()) { // LIBERA OUTRA TENTATIVA SE O ENVIO FALHAR.
     envioEmAndamento = false;
     Serial.print("Falha ao enviar leituras. Codigo: ");
     Serial.println(resultado.error().code());
@@ -56,88 +58,75 @@ void resultadoEnvio(AsyncResult &resultado) {
     return;
   }
 
-  if (resultado.available()) {
-    String resposta = resultado.c_str();
-    if (resposta.indexOf("\"writeResults\"") >= 0 &&
-        resposta.indexOf("\"commitTime\"") >= 0) {
-      envioEmAndamento = false;
-      Serial.println("Leituras enviadas ao Firebase");
-    }
+  if (resultado.available()) { // LIBERA A COMUNICAÇÃO QUANDO O ENVIO TERMINA.
+    envioEmAndamento = false;
   }
 }
 
-void enviarLeituras() {
-  if (alimentando || envioEmAndamento || !firebase.ready()) {
+// ENVIO DAS LEITURAS E CONTROLE DA CONEXÃO
+void enviarLeituras() { // ENVIA AO BANCO O PESO, O NÍVEL E A DATA DA ATUALIZAÇÃO.
+  if (alimentando || envioEmAndamento || !firebase.ready()) { // AGUARDA O FIM DO CICLO OU DO ENVIO E O LOGIN PRONTO.
     return;
   }
 
   unsigned long agora = millis();
-  if (ultimoEnvio != 0 && agora - ultimoEnvio < intervaloEnvio) {
+  if (ultimoEnvio != 0 && agora - ultimoEnvio < intervaloEnvio) { // RESPEITA O INTERVALO ENTRE OS ENVIOS.
     return;
   }
 
-  bool pesoValido = pesoDisponivel && agora - ultimaLeituraPeso < 10000;
-  float pesoGramas = max(0.0f, -medida * 1000.0f);
-  pesoValido = pesoValido && isfinite(medida) && pesoGramas < 100000;
+  bool pesoValido = pesoDisponivel && agora - ultimaLeituraPeso < 10000; // USA APENAS UMA MEDIÇÃO DISPONÍVEL E RECENTE.
+  float pesoGramas = max(0.0f, -medida * 1000.0f); // INVERTE O SINAL DA ESCALA ATUAL E CONVERTE PARA GRAMAS.
+  pesoValido = pesoValido && isfinite(medida) && pesoGramas < 100000; // RECUSA NÚMEROS INVÁLIDOS OU FORA DO LIMITE ACEITO.
 
-  Document<Values::Value> leitura;
-  leitura.setName("devices/poti-001/readings/current");
-
+  JsonDocument leitura; // REÚNE OS DADOS QUE SERÃO EXIBIDOS NO PAINEL.
   if (pesoValido) {
-    leitura.add("weightGr", Values::Value(Values::DoubleValue(pesoGramas)));
+    leitura["weightGr"] = pesoGramas;
   } else {
-    leitura.add("weightGr", Values::Value(Values::NullValue()));
+    leitura["weightGr"] = nullptr; // INDICA AUSÊNCIA DE MEDIÇÃO, SEM CONFUNDIR COM ZERO.
   }
+  leitura["reservoirLevel"] = nivelReservatorio;
+  leitura["updatedAt"][".sv"] = "timestamp"; // PEDE AO SERVIDOR O INSTANTE DESTA ATUALIZAÇÃO.
 
-  String nivel = nivelReservatorio.length() ? nivelReservatorio : "inconsistent";
-  leitura.add("reservoirLevel", Values::Value(Values::StringValue(nivel)));
-
-  Write gravacao(DocumentMask("weightGr,reservoirLevel"), leitura, Precondition());
-  FieldTransform::FieldTransform horarioEnvio(
-    "updatedAt", FieldTransform::SetToServerValue(FieldTransform::REQUEST_TIME)
-  );
-
-  String dados = gravacao.c_str();
-  dados.remove(dados.length() - 1);
-  dados += ",\"updateTransforms\":[";
-  dados += horarioEnvio.c_str();
-  dados += "]}";
-  gravacao.setContent(dados);
-
-  Writes escritas(gravacao);
+  String dados;
+  serializeJson(leitura, dados); // TRANSFORMA OS CAMPOS NO JSON ENVIADO AO BANCO.
   envioEmAndamento = true;
   ultimoEnvio = agora;
-  banco.commit(clienteFirebase, Firestore::Parent(projetoFirebase), escritas, resultadoEnvio);
+  banco.set<object_t>(clienteFirebase, "/devices/poti-001/readings/current",
+                      object_t(dados), resultadoEnvio); // ATUALIZA A LEITURA ATUAL SEM CRIAR HISTÓRICO DE PESO.
 }
 
-void atualizarConexao() {
-  if (alimentando || WiFi.status() != WL_CONNECTED) {
+void atualizarConexao() { // ORGANIZA LOGIN, PEDIDOS, HORÁRIOS E ENVIO DE DADOS.
+  if (alimentando || WiFi.status() != WL_CONNECTED) { // ADIA A REDE DURANTE A ABERTURA OU SEM WI-FI.
     return;
   }
 
-  if (!firebaseIniciado) {
+  if (!firebaseIniciado) { // INICIA O LOGIN E CONFIGURA O BANCO UMA ÚNICA VEZ.
     struct tm horario;
 
-    if (!getLocalTime(&horario, 0)) {
+    if (!getLocalTime(&horario, 0)) { // AGUARDA O RELÓGIO NECESSÁRIO À VALIDAÇÃO HTTPS.
       return;
     }
 
     Serial.println("Conectando ao Firebase...");
     initializeApp(clienteFirebase, firebase, getAuth(usuario), resultadoLogin);
-    firebase.getApp<Firestore::Documents>(banco);
+    firebase.getApp<RealtimeDatabase>(banco);
+    banco.url(urlBanco);
     firebaseIniciado = true;
   }
 
-  firebase.loop();
+  firebase.loop(); // MANTÉM A AUTENTICAÇÃO E PROCESSA AS RESPOSTAS.
 
-  if (firebase.ready() && !loginMostrado) {
+  if (!firebase.ready()) { // SÓ TRATA DADOS DEPOIS QUE O ACESSO ESTIVER PRONTO.
+    return;
+  }
+
+  if (!loginMostrado) { // CONFIRMA O PRIMEIRO ACESSO E PRIORIZA O ENVIO INICIAL.
     loginMostrado = true;
-    Serial.println("Firebase conectado");
+    Serial.println("Firebase conectado (Realtime Database)");
     enviarLeituras();
   }
 
-  if (alimentando || !firebase.ready()) return;
-
+  // ATUALIZA PEDIDOS, HORÁRIOS E LEITURAS NO BANCO.
   atualizarPedidos();
   atualizarHorarios();
   enviarLeituras();

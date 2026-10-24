@@ -8,10 +8,10 @@ import {
   updateProfile,
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 import {
-  doc,
+  ref,
   serverTimestamp,
-  setDoc,
-} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+  set,
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
 import { auth, db } from "./firebase.js";
 
 // Menu de navegação
@@ -259,7 +259,7 @@ authForm?.addEventListener("submit", async (event) => {
 
     try {
       await updateProfile(credential.user, { displayName: name });
-      await setDoc(doc(db, "users", credential.user.uid), {
+      await set(ref(db, `users/${credential.user.uid}`), {
         name,
         email,
         createdAt: serverTimestamp(),

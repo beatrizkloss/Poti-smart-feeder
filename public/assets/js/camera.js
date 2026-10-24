@@ -1,9 +1,9 @@
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 import {
-  doc,
-  getDoc,
-  onSnapshot,
-} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+  ref,
+  get,
+  onValue,
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
 import { auth, db } from "./firebase.js";
 
 const photo = document.querySelector("[data-photo]");
@@ -43,9 +43,11 @@ async function showPhoto(snapshot, userId) {
   const current = ++revision;
   let candidateUrl;
   try {
-    const data = snapshot.data();
-    const bytes = data.jpeg?.toUint8Array();
-    const receivedAt = data.receivedAt?.toMillis();
+    const data = snapshot.val();
+    const bytes = typeof data.jpeg === "string"
+      ? Uint8Array.from(atob(data.jpeg), (character) => character.charCodeAt(0))
+      : undefined;
+    const receivedAt = data.receivedAt;
     if (
       !bytes ||
       bytes.length < 4 ||
@@ -74,8 +76,7 @@ async function showPhoto(snapshot, userId) {
     photo.hidden = false;
     placeholder.hidden = true;
     photoTime.textContent =
-      `Recebida em ${dateFormat.format(receivedAt)}` +
-      (snapshot.metadata.fromCache ? " · Último registro em cache." : ".");
+      `Recebida em ${dateFormat.format(receivedAt)}.`;
   } catch {
     if (candidateUrl) {
       URL.revokeObjectURL(candidateUrl);
@@ -93,26 +94,25 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
   try {
-    const profile = await getDoc(doc(db, "users", user.uid));
+    const profile = await get(ref(db, `users/${user.uid}`));
     if (auth.currentUser?.uid !== user.uid) {
       return;
     }
-    const deviceId = profile.data()?.deviceId;
+    const deviceId = profile.val()?.deviceId;
     if (!deviceId) {
       clearPhoto("Nenhum dispositivo associado à sua conta.");
       return;
     }
-    const device = await getDoc(doc(db, "devices", deviceId));
+    const device = await get(ref(db, `devices/${deviceId}/info`));
     if (auth.currentUser?.uid !== user.uid) {
       return;
     }
-    if (!device.exists() || device.data().ownerUid !== user.uid) {
+    if (!device.exists() || device.val().ownerUid !== user.uid) {
       throw new Error("Dispositivo não autorizado");
     }
 
-    stopPhoto = onSnapshot(
-      doc(db, "devices", deviceId, "photos", "latest"),
-      { includeMetadataChanges: true },
+    stopPhoto = onValue(
+      ref(db, `devices/${deviceId}/photos/latest`),
       (snapshot) => showPhoto(snapshot, user.uid),
       () => clearPhoto("Não foi possível carregar a foto. Recarregue para tentar novamente."),
     );

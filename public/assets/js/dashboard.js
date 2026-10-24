@@ -1,15 +1,14 @@
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 import {
-  collection,
-  doc,
-  getDoc,
-  limit,
-  onSnapshot,
-  orderBy,
+  ref,
+  get,
+  limitToLast,
+  onValue,
+  orderByChild,
   query,
   runTransaction,
   serverTimestamp,
-} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
 import { auth, db } from "./firebase.js";
 
 const serveButton = document.querySelector("[data-serve-button]");
@@ -61,9 +60,11 @@ const commandMaxAge = 30 * 1000;
 let deviceId;
 let controllerReady = false;
 let lastReading;
-let readingFromServer = false;
+let readingLoaded = false;
 let lastCommand;
-let commandFromServer = false;
+let commandLoaded = false;
+let connected = false;
+let scheduleLoaded = false;
 let sending = false;
 let stopListeners = [];
 let refreshTimer;
@@ -80,7 +81,7 @@ function commandAvailable(command) {
   }
 
   return (
-    command.status === "pending" && Date.now() - command.requestedAt?.toMillis() >= commandMaxAge
+    command.status === "pending" && Date.now() - command.requestedAt >= commandMaxAge
   );
 }
 
@@ -94,8 +95,8 @@ function getAvailabilityMessage() {
   if (!controllerReady) {
     return "Seu comedouro ainda não está configurado.";
   }
-  if (!navigator.onLine) {
-    return "Sem internet. Confira sua conexão.";
+  if (!navigator.onLine || !connected) {
+    return "Reconectando… Confira sua conexão.";
   }
   if (sending) {
     return "Enviando…";
@@ -120,16 +121,16 @@ function getCommandMessage() {
 }
 
 function updateFeedingState() {
-  const updatedAt = lastReading?.updatedAt?.toMillis();
+  const updatedAt = lastReading?.updatedAt;
   const age = Date.now() - updatedAt;
   const fresh =
-    readingFromServer &&
+    readingLoaded &&
     age >= 0 &&
     age < readingMaxAge &&
     Object.hasOwn(levels, lastReading?.reservoirLevel);
   let message = getAvailabilityMessage();
   serveButton.disabled =
-    Boolean(message) || !fresh || !commandFromServer || !commandAvailable(lastCommand);
+    Boolean(message) || !fresh || !commandLoaded || !commandAvailable(lastCommand);
 
   readingTime.textContent = "";
   if (updatedAt) {
@@ -147,7 +148,7 @@ function updateFeedingState() {
     commandFeedback.textContent = "Aguardando conexão com o comedouro…";
     return;
   }
-  if (!commandFromServer) {
+  if (!commandLoaded) {
     commandFeedback.textContent = "Carregando…";
     return;
   }
@@ -160,13 +161,15 @@ function updateFeedingState() {
 // Histórico de liberações confirmadas
 function showHistory(snapshot) {
   historyBody.replaceChildren();
-  snapshot.forEach((record) => {
-    const servedAt = record.data().servedAt?.toMillis();
+  const records = [];
+  snapshot.forEach((record) => { records.unshift(record.val()); });
+  records.forEach((record) => {
+    const servedAt = record.servedAt;
     if (!servedAt) {
       return;
     }
     const row = document.createElement("tr");
-    const type = record.data().type === "scheduled" ? "Agendada" : "Manual";
+    const type = record.type === "scheduled" ? "Agendada" : "Manual";
     [dateFormat.format(servedAt), timeFormat.format(servedAt), type].forEach((value) => {
       const cell = document.createElement("td");
       cell.textContent = value;
@@ -189,8 +192,10 @@ onAuthStateChanged(auth, async (user) => {
   controllerReady = false;
   lastReading = undefined;
   lastCommand = undefined;
-  readingFromServer = false;
-  commandFromServer = false;
+  readingLoaded = false;
+  commandLoaded = false;
+  connected = false;
+  scheduleLoaded = false;
   pageError = "";
   weight.textContent = "—";
   reservoir.textContent = "—";
@@ -208,34 +213,41 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
 
+  stopListeners.push(onValue(ref(db, ".info/connected"), (snapshot) => {
+    connected = snapshot.val() === true;
+    scheduleReady = connected && scheduleLoaded;
+    renderSchedules();
+    updateFeedingState();
+  }));
+
   try {
-    const profile = await getDoc(doc(db, "users", user.uid));
+    const profile = await get(ref(db, `users/${user.uid}`));
     if (auth.currentUser?.uid !== user.uid) {
       return;
     }
-    const linkedDeviceId = profile.data()?.deviceId;
+    const linkedDeviceId = profile.val()?.deviceId;
     if (!linkedDeviceId) {
       return;
     }
-    const device = await getDoc(doc(db, "devices", linkedDeviceId));
+    const device = await get(ref(db, `devices/${linkedDeviceId}/info`));
     if (auth.currentUser?.uid !== user.uid) {
       return;
     }
-    if (!device.exists() || device.data().ownerUid !== user.uid) {
+    if (!device.exists() || device.val().ownerUid !== user.uid) {
       throw new Error("Dispositivo não autorizado");
     }
     deviceId = linkedDeviceId;
     controllerReady =
-      Boolean(device.data().controllerUid) && device.data().controllerUid !== user.uid;
+      Boolean(device.val().controllerUid) && device.val().controllerUid !== user.uid;
 
-    scheduleRef = doc(db, "devices", deviceId, "settings", "schedule");
-    const stopSchedule = onSnapshot(
+    scheduleRef = ref(db, `devices/${deviceId}/settings/schedule`);
+    const stopSchedule = onValue(
       scheduleRef,
-      { includeMetadataChanges: true },
       (snapshot) => {
-        schedules = snapshot.data()?.entries || [];
-        scheduleActive = snapshot.data()?.active === true;
-        scheduleReady = !snapshot.metadata.fromCache && !snapshot.metadata.hasPendingWrites;
+        schedules = snapshot.val()?.entries || [];
+        scheduleActive = snapshot.val()?.active === true;
+        scheduleLoaded = true;
+        scheduleReady = connected;
         if (!scheduleReady) {
           scheduleFeedback.textContent = "Aguardando confirmação do Firebase…";
         } else if (snapshot.exists()) {
@@ -257,24 +269,23 @@ onAuthStateChanged(auth, async (user) => {
     );
     stopListeners.push(stopSchedule);
 
-    const readingRef = doc(db, "devices", deviceId, "readings", "current");
-    const commandRef = doc(db, "devices", deviceId, "commands", "serve");
+    const readingRef = ref(db, `devices/${deviceId}/readings/current`);
+    const commandRef = ref(db, `devices/${deviceId}/commands/serve`);
     const feedings = query(
-      collection(db, "devices", deviceId, "feedings"),
-      orderBy("servedAt", "desc"),
-      limit(4),
+      ref(db, `devices/${deviceId}/feedings`),
+      orderByChild("servedAt"),
+      limitToLast(4),
     );
     const onControlError = () => {
       pageError = "Não foi possível conectar ao comedouro. Atualize a página.";
       updateFeedingState();
     };
 
-    const stopReading = onSnapshot(
+    const stopReading = onValue(
       readingRef,
-      { includeMetadataChanges: true },
       (snapshot) => {
-        lastReading = snapshot.data();
-        readingFromServer = !snapshot.metadata.fromCache && !snapshot.metadata.hasPendingWrites;
+        lastReading = snapshot.val();
+        readingLoaded = true;
         const weightGr = lastReading?.weightGr;
         weight.textContent =
           Number.isFinite(weightGr) && weightGr >= 0 ? `${weightFormat.format(weightGr)} g` : "—";
@@ -285,19 +296,18 @@ onAuthStateChanged(auth, async (user) => {
     );
     stopListeners.push(stopReading);
 
-    const stopCommand = onSnapshot(
+    const stopCommand = onValue(
       commandRef,
-      { includeMetadataChanges: true },
       (snapshot) => {
-        lastCommand = snapshot.data();
-        commandFromServer = !snapshot.metadata.fromCache && !snapshot.metadata.hasPendingWrites;
+        lastCommand = snapshot.val();
+        commandLoaded = true;
         updateFeedingState();
       },
       onControlError,
     );
     stopListeners.push(stopCommand);
 
-    const stopHistory = onSnapshot(feedings, showHistory, () => {
+    const stopHistory = onValue(feedings, showHistory, () => {
       historyTable.hidden = true;
       historyEmpty.hidden = false;
       historyMessage.textContent = "Não foi possível carregar o histórico.";
@@ -320,25 +330,25 @@ serveButton.addEventListener("click", async () => {
   sending = true;
   updateFeedingState();
   const userId = auth.currentUser.uid;
-  const commandRef = doc(db, "devices", deviceId, "commands", "serve");
+  const commandRef = ref(db, `devices/${deviceId}/commands/serve`);
   const requestId = crypto.randomUUID();
 
   try {
-    await runTransaction(db, async (transaction) => {
-      const previous = await transaction.get(commandRef);
-      if (!commandAvailable(previous.data())) {
-        throw new Error("Pedido em andamento");
+    const result = await runTransaction(commandRef, (previous) => {
+      if (!commandAvailable(previous)) {
+        return;
       }
-      transaction.set(commandRef, {
+      return {
         requestId,
         requestedBy: userId,
         requestedAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
         status: "pending",
-      });
-    });
+      };
+    }, { applyLocally: false });
+    if (!result.committed) throw new Error("Pedido em andamento");
     if (lastCommand?.requestId !== requestId) {
-      commandFromServer = false;
+      commandLoaded = false;
     }
   } catch {
     pageError = "O pedido não foi confirmado. Atualize a página e confira o pote.";
@@ -413,9 +423,8 @@ async function saveSchedule(entry, removing = false) {
   scheduleFeedback.textContent = "Salvando…";
   renderSchedules();
   try {
-    await runTransaction(db, async (transaction) => {
-      const snapshot = await transaction.get(ref);
-      let entries = snapshot.data()?.entries || [];
+    const result = await runTransaction(ref, (saved) => {
+      let entries = saved?.entries || [];
       const sameEntry = (item) => item.time === entry.time && item.repeat === entry.repeat
         && JSON.stringify(item.days || []) === JSON.stringify(entry.days || []);
       if (!removing && entries.some(sameEntry)) {
@@ -429,13 +438,14 @@ async function saveSchedule(entry, removing = false) {
       if (entries.length > 6) {
         throw new Error("Limite de horários");
       }
-      transaction.set(ref, {
+      return {
         entries,
         timezone: "America/Sao_Paulo",
-        active: entries.length > 0 && (!removing || snapshot.data()?.active === true),
+        active: entries.length > 0 && (!removing || saved?.active === true),
         updatedAt: serverTimestamp(),
-      });
-    });
+      };
+    }, { applyLocally: false });
+    if (!result.committed) throw new Error("Agenda não confirmada");
     if (auth.currentUser?.uid !== uid) {
       return;
     }

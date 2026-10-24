@@ -1,12 +1,12 @@
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 import {
-  doc,
-  getDoc,
-  onSnapshot,
+  ref,
+  get,
+  onValue,
   runTransaction,
   serverTimestamp,
-  updateDoc,
-} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+  update,
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
 import { auth, db } from "./firebase.js";
 
 const nameLabel = document.querySelector("[data-user-name]");
@@ -74,9 +74,9 @@ onAuthStateChanged(auth, (user) => {
     return;
   }
 
-  const ref = doc(db, "users", user.uid);
-  stopProfile = onSnapshot(
-    ref,
+  const profilePath = ref(db, `users/${user.uid}`);
+  stopProfile = onValue(
+    profilePath,
     async (snapshot) => {
       if (auth.currentUser?.uid !== user.uid) {
         return;
@@ -92,8 +92,8 @@ onAuthStateChanged(auth, (user) => {
         status.textContent = "Não foi possível encontrar seu perfil.";
         return;
       }
-      const profile = snapshot.data();
-      profileRef = ref;
+      const profile = snapshot.val();
+      profileRef = profilePath;
       nameLabel.textContent = profile.name;
       pets = profile.pets || [];
       editButton.disabled = saving;
@@ -111,15 +111,15 @@ onAuthStateChanged(auth, (user) => {
       linkedDeviceId = profile.deviceId;
 
       try {
-        const device = await getDoc(doc(db, "devices", profile.deviceId));
+        const device = await get(ref(db, `devices/${profile.deviceId}/info`));
         if (auth.currentUser?.uid !== user.uid || linkedDeviceId !== profile.deviceId) {
           return;
         }
-        if (!device.exists() || device.data().ownerUid !== user.uid) {
+        if (!device.exists() || device.val().ownerUid !== user.uid) {
           deviceStatus.textContent = "Configuração pendente";
           return;
         }
-        deviceName.textContent = device.data().name || device.id;
+        deviceName.textContent = device.val().name || profile.deviceId;
         deviceStatus.textContent = "Associado à sua conta";
       } catch {
         if (auth.currentUser?.uid === user.uid && linkedDeviceId === profile.deviceId) {
@@ -172,7 +172,7 @@ profileForm.addEventListener("submit", async (event) => {
   saving = true;
   profileForm.querySelector('[type="submit"]').disabled = true;
   try {
-    await updateDoc(profileRef, { name, updatedAt: serverTimestamp() });
+    await update(profileRef, { name, updatedAt: serverTimestamp() });
     if (auth.currentUser?.uid !== uid) {
       return;
     }
@@ -194,13 +194,13 @@ async function savePets(name, removing = false) {
   }
   saving = true;
   const uid = auth.currentUser.uid;
-  const ref = profileRef;
+  const profilePath = profileRef;
   renderPets();
   petForm.querySelector('[type="submit"]').disabled = true;
   try {
-    await runTransaction(db, async (transaction) => {
-      const snapshot = await transaction.get(ref);
-      let savedPets = snapshot.data()?.pets || [];
+    const result = await runTransaction(profilePath, (profile) => {
+      if (!profile) return profile;
+      let savedPets = profile.pets || [];
       if (removing) {
         savedPets = savedPets.filter((pet) => pet !== name);
       } else {
@@ -209,8 +209,9 @@ async function savePets(name, removing = false) {
         }
         savedPets = [...savedPets, name];
       }
-      transaction.update(ref, { pets: savedPets, updatedAt: serverTimestamp() });
-    });
+      return { ...profile, pets: savedPets, updatedAt: serverTimestamp() };
+    }, { applyLocally: false });
+    if (!result.committed) throw new Error("Perfil indisponível");
     if (auth.currentUser?.uid !== uid) {
       return;
     }
