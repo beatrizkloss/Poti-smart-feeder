@@ -1,22 +1,23 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap");
 
 :root {
-  --ink: #3f1837;
-  --ink-soft: #685063;
-  --primary: #b82658;
-  --primary-light: #fae5ed;
+  --ink: #302b31;
+  --ink-soft: #68636a;
+  --primary: #63344f;
+  --primary-light: #f0edf1;
   --accent: #d5e84e;
-  --primary-dark: #951c46;
-  --action: #ef5146;
-  --action-dark: #d64036;
-  --background: #ffffff;
+  --primary-dark: #462238;
+  --action: #e52b37;
+  --action-dark: #c51f2c;
+  --background: #f5f6f8;
+  --surface: #f8f9fa;
   --accent-light: #eaf3a2;
-  --secondary: #d4ebf8;
+  --secondary: #e7ebf0;
   --white: #ffffff;
-  --line: #e6dde5;
+  --line: #e4e2e6;
   --success: #2b8262;
-  --shadow-sm: 0 10px 28px rgba(63, 24, 55, 0.08);
-  --shadow-lg: 0 24px 70px rgba(63, 24, 55, 0.15);
+  --shadow-sm: 0 10px 28px rgba(30, 27, 32, 0.06);
+  --shadow-lg: 0 24px 70px rgba(30, 27, 32, 0.12);
   --radius-sm: 12px;
   --radius-md: 22px;
   --radius-lg: 34px;
@@ -113,7 +114,7 @@ p {
   height: 2px;
   margin: 4px 0;
   border-radius: 2px;
-  background: var(--primary);
+  background: var(--ink);
   transition:
     transform var(--transition),
     opacity var(--transition);
@@ -139,8 +140,8 @@ p {
 }
 .nav-list a:hover,
 .nav-list a[aria-current="page"] {
-  color: var(--primary);
-  background: var(--primary-light);
+  color: var(--ink);
+  background: var(--surface);
 }
 .button {
   display: inline-flex;
@@ -164,14 +165,14 @@ p {
 .button-primary {
   background: var(--primary);
   color: var(--white);
-  box-shadow: 0 8px 20px rgba(184, 38, 88, 0.16);
+  box-shadow: 0 8px 20px rgba(30, 27, 32, 0.06);
 }
 .button-primary:not(:disabled):hover {
   background: var(--primary-dark);
 }
 .button-secondary {
   background: rgba(255, 255, 255, 0.72);
-  color: var(--primary);
+  color: var(--ink);
   border-color: var(--line);
 }
 .button-secondary:not(:disabled):hover {
@@ -190,7 +191,7 @@ p {
   align-items: center;
   gap: 0.55rem;
   margin-bottom: 0.75rem;
-  color: var(--primary-dark);
+  color: var(--ink-soft);
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -204,7 +205,7 @@ p {
   background: currentColor;
 }
 .eyebrow {
-  color: var(--primary);
+  color: var(--ink-soft);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -238,6 +239,6 @@ select {
 }
 input:focus,
 select:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(184, 38, 88, 0.15);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px rgba(30, 27, 32, 0.1);
 }

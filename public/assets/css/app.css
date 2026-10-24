@@ -1,12 +1,12 @@
 .app-body {
-  background: var(--background);
+  background: var(--surface);
 }
 
 .app-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid rgba(63, 24, 55, 0.1);
+  border-bottom: 1px solid rgba(48, 43, 49, 0.1);
   background: var(--white);
   backdrop-filter: blur(18px);
 }
@@ -71,7 +71,7 @@
 }
 
 .schedule-shortcut:hover {
-  background: rgba(184, 38, 88, 0.1);
+  background: var(--surface);
 }
 
 .schedule-icon {
@@ -116,8 +116,8 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #b4a98b;
-  box-shadow: 0 0 0 5px rgba(180, 169, 139, 0.15);
+  background: #99949c;
+  box-shadow: 0 0 0 5px rgba(153, 148, 156, 0.15);
 }
 
 /* Página de ração */
@@ -152,7 +152,7 @@
 
 .stock-values > div + div {
   padding-left: 2rem;
-  border-left: 1px solid rgba(63, 24, 55, 0.18);
+  border-left: 1px solid rgba(48, 43, 49, 0.18);
 }
 
 .stock-values span {
@@ -162,7 +162,7 @@
 }
 
 .stock-values strong {
-  color: var(--ink);
+  color: var(--primary-dark);
   font-family: "Fraunces", serif;
   font-size: clamp(3.4rem, 7vw, 5.6rem);
   line-height: 1;
@@ -174,12 +174,12 @@
   justify-items: center;
   align-self: stretch;
   padding: 2rem;
-  background: var(--ink);
+  background: #3f1837;
 }
 
 .serve-area .eyebrow {
   margin-bottom: 1.2rem;
-  color: var(--accent);
+  color: var(--white);
 }
 
 .dispense-button {
@@ -189,13 +189,13 @@
   place-items: center;
   align-content: center;
   padding: 0;
-  border: 5px solid var(--background);
+  border: 5px solid var(--white);
   border-radius: 50%;
   background: var(--action);
   color: var(--white);
   box-shadow:
-    0 0 0 5px rgba(255, 255, 255, 0.2),
-    0 18px 30px rgba(63, 24, 55, 0.25);
+    0 0 0 5px rgba(255, 255, 255, 0.18),
+    0 18px 30px rgba(48, 43, 49, 0.25);
   cursor: pointer;
   transition:
     transform var(--transition),
@@ -206,20 +206,20 @@
 .dispense-button:not(:disabled):hover {
   background: var(--action-dark);
   box-shadow:
-    0 0 0 7px rgba(255, 255, 255, 0.24),
-    0 24px 36px rgba(63, 24, 55, 0.3);
+    0 0 0 7px rgba(255, 255, 255, 0.22),
+    0 24px 36px rgba(48, 43, 49, 0.3);
   transform: translateY(-5px) scale(1.02);
 }
 
 .dispense-button:not(:disabled):active {
   box-shadow:
-    0 0 0 4px rgba(255, 255, 255, 0.2),
-    0 10px 18px rgba(63, 24, 55, 0.22);
+    0 0 0 4px rgba(255, 255, 255, 0.18),
+    0 10px 18px rgba(48, 43, 49, 0.22);
   transform: translateY(1px) scale(0.98);
 }
 
 .dispense-button:focus-visible {
-  outline: 3px solid var(--primary);
+  outline: 3px solid var(--white);
   outline-offset: 5px;
 }
 
@@ -247,7 +247,7 @@
 .command-feedback {
   max-width: 240px;
   margin: 1rem 0 0;
-  color: var(--background);
+  color: var(--white);
   font-size: 0.8rem;
   text-align: center;
 }
@@ -258,7 +258,7 @@
 
 .reading-time {
   margin: 1rem 0 0;
-  color: var(--primary);
+  color: var(--ink);
   font-size: 0.8rem;
 }
 
@@ -266,14 +266,14 @@
   margin-top: 2rem;
   min-height: 180px;
   padding: 2rem;
-  border: 1px solid rgba(63, 24, 55, 0.08);
+  border: 1px solid rgba(48, 43, 49, 0.08);
   border-radius: var(--radius-md);
   background: var(--white);
   box-shadow: var(--shadow-sm);
 }
 .feeding-history h2 {
   margin: 0.3rem 0;
-  color: var(--ink);
+  color: var(--primary-dark);
   font-size: 1.8rem;
 }
 .profile-summary button:disabled,
@@ -285,7 +285,7 @@
   margin-top: 1.4rem;
 }
 .history-empty strong {
-  color: var(--primary);
+  color: var(--ink);
 }
 .history-empty p {
   margin: 0.25rem 0 0;
@@ -320,14 +320,14 @@
   padding: 0;
   border: 0;
   border-radius: var(--radius-md);
-  background: var(--background);
+  background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-lg);
 }
 
 .schedule-dialog::backdrop,
 .profile-dialog::backdrop {
-  background: rgba(63, 24, 55, 0.58);
+  background: rgba(48, 43, 49, 0.58);
   backdrop-filter: blur(3px);
 }
 
@@ -344,7 +344,7 @@
 
 .schedule-modal h2 {
   margin: 0.25rem 0 1.4rem;
-  color: var(--primary);
+  color: var(--primary-dark);
   font-size: 2rem;
 }
 
@@ -354,7 +354,7 @@
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--white);
-  color: var(--primary);
+  color: var(--ink);
   font-size: 1.6rem;
   line-height: 1;
   cursor: pointer;
@@ -368,7 +368,7 @@
 
 .schedule-form label,
 .schedule-repeat legend {
-  color: var(--primary);
+  color: var(--ink);
   font-size: 0.82rem;
   font-weight: 700;
 }
@@ -405,7 +405,7 @@
   height: 1rem;
   margin: 0;
   padding: 0;
-  accent-color: var(--primary);
+  accent-color: var(--ink);
 }
 
 .schedule-days {
@@ -460,7 +460,7 @@
 }
 
 .schedule-list li strong {
-  color: var(--primary);
+  color: var(--ink);
   font-size: 1.1rem;
 }
 
@@ -472,7 +472,7 @@
 .schedule-list li button {
   border: 0;
   background: transparent;
-  color: var(--primary-dark);
+  color: var(--ink-soft);
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
@@ -483,7 +483,7 @@
 .account-card {
   margin-top: 1rem;
   padding: clamp(1.4rem, 3vw, 2rem);
-  border: 1px solid rgba(63, 24, 55, 0.1);
+  border: 1px solid rgba(48, 43, 49, 0.1);
   border-radius: var(--radius-md);
   background: var(--white);
   box-shadow: var(--shadow-sm);
@@ -492,7 +492,7 @@
 .camera-card h2,
 .account-card h2 {
   margin: 0.3rem 0;
-  color: var(--primary);
+  color: var(--primary-dark);
   font-size: 1.8rem;
 }
 
@@ -531,7 +531,7 @@
   gap: 0.45rem;
   margin-top: 1.5rem;
   border-radius: 18px;
-  background: #2b1126;
+  background: #3f1837;
   color: var(--white);
   text-align: center;
   overflow: hidden;
@@ -557,13 +557,13 @@
 }
 
 .camera-frame span:last-child {
-  color: #decdd6;
+  color: #d3d0d6;
   font-size: 0.82rem;
 }
 
 .camera-placeholder-icon {
   margin-bottom: 0.5rem;
-  color: var(--accent);
+  color: var(--action);
   font-size: 3.5rem;
 }
 
@@ -590,8 +590,8 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--primary-light);
-  color: var(--primary);
+  background: #3f1837;
+  color: var(--white);
 }
 
 .profile-avatar svg {
@@ -605,7 +605,7 @@
 
 .profile-identity h2 {
   margin: 0 0 0.2rem;
-  color: var(--primary);
+  color: var(--primary-dark);
   font-size: 1.8rem;
 }
 
@@ -646,7 +646,7 @@
 
 .profile-data dd {
   margin: 0;
-  color: var(--primary);
+  color: var(--primary-dark);
   font-weight: 700;
   overflow-wrap: anywhere;
 }
@@ -658,9 +658,9 @@
   gap: 1rem;
   margin-top: 1.5rem;
   padding: 1.2rem;
-  border: 1px dashed #d6c0cb;
+  border: 1px dashed var(--line);
   border-radius: 18px;
-  background: var(--background);
+  background: var(--surface);
 }
 
 .pets-empty > span {
@@ -671,12 +671,12 @@
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--white);
-  color: var(--primary-dark);
+  color: var(--action);
   font-size: 1.55rem;
 }
 
 .pets-empty strong {
-  color: var(--primary);
+  color: var(--ink);
 }
 
 .pets-empty p {
@@ -718,6 +718,16 @@
 .pet-list button {
   border: 0;
   background: transparent;
-  color: var(--primary-dark);
+  color: var(--action-dark);
   cursor: pointer;
+}
+
+.profile-container .button-primary,
+.profile-dialog .button-primary {
+  background: #3f1837;
+}
+
+.profile-container .button-primary:not(:disabled):hover,
+.profile-dialog .button-primary:not(:disabled):hover {
+  background: #2b1126;
 }

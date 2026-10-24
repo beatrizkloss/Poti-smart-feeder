@@ -1,6 +1,6 @@
 .auth-body {
   min-height: 100vh;
-  background: var(--primary);
+  background: var(--surface);
 }
 .auth-shell {
   min-height: 100vh;
@@ -14,7 +14,7 @@
   justify-content: space-between;
   padding: clamp(2rem, 5vw, 4.5rem);
   overflow: hidden;
-  background: var(--secondary);
+  background: #eeedf1;
 }
 .auth-aside::after {
   content: "";
@@ -23,7 +23,7 @@
   height: 330px;
   right: -130px;
   bottom: -100px;
-  border: 55px solid var(--accent);
+  border: 55px solid rgba(48, 43, 49, 0.04);
   border-radius: 50%;
   opacity: 1;
 }
@@ -39,7 +39,7 @@
 .auth-message span {
   display: block;
   margin-bottom: 1rem;
-  color: var(--primary);
+  color: var(--action);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -52,7 +52,7 @@
 }
 .auth-message p {
   max-width: 440px;
-  color: var(--ink);
+  color: var(--ink-soft);
 }
 .auth-footnote {
   position: relative;
@@ -65,7 +65,7 @@
   display: grid;
   place-items: center;
   padding: 48px 24px;
-  background: var(--background);
+  background: var(--surface);
 }
 .auth-section {
   width: min(100%, 480px);
@@ -107,7 +107,7 @@
   font-size: 0.9rem;
 }
 .auth-link a {
-  color: var(--primary-dark);
+  color: var(--ink);
   font-weight: 800;
 }
 .password-field {
@@ -125,7 +125,7 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: var(--primary);
+  color: var(--ink-soft);
   font-size: 0.75rem;
   font-weight: 800;
   cursor: pointer;
@@ -137,7 +137,7 @@
   padding: 0.2rem 0;
   border: 0;
   background: transparent;
-  color: var(--primary-dark);
+  color: var(--ink);
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
