@@ -199,7 +199,6 @@ function setLoading(isLoading) {
     return;
   }
   submitButton.disabled = isLoading;
-  submitButton.classList.toggle("is-loading", isLoading);
   const label = submitButton.querySelector("[data-button-label]");
   if (label) {
     label.textContent = isLoading ? "Aguarde…" : label.dataset.defaultLabel;

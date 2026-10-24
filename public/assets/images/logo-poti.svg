@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 52" role="img" aria-labelledby="title desc">
   <title id="title">Poti</title>
   <desc id="desc">Símbolo de gato e comedouro acompanhado do nome Poti</desc>
-  <g fill="none" stroke="#0d3b3d" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
-    <path fill="#ff7657" stroke="none" d="M4 18C4 10.3 10.3 4 18 4h16c7.7 0 14 6.3 14 14v16c0 7.7-6.3 14-14 14H18C10.3 48 4 41.7 4 34z"/>
+  <g fill="none" stroke="#3f1837" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <path fill="#d5e84e" stroke="none" d="M4 18C4 10.3 10.3 4 18 4h16c7.7 0 14 6.3 14 14v16c0 7.7-6.3 14-14 14H18C10.3 48 4 41.7 4 34z"/>
     <path d="m15 22 2-8 7 5h4l7-5 2 8v4"/>
-    <path d="M14 30h24l-3 8H17z" fill="#fff4dc"/>
+    <path d="M14 30h24l-3 8H17z" fill="#ffffff"/>
     <path d="M23 26h6"/>
   </g>
-  <text x="61" y="38" fill="#0d3b3d" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-size="39" font-weight="800" letter-spacing="-2">poti</text>
+  <text x="61" y="38" fill="#3f1837" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-size="39" font-weight="800" letter-spacing="-2">poti</text>
 </svg>

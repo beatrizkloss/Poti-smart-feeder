@@ -1,19 +1,22 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap");
 
 :root {
-  --ink: #102f31;
-  --ink-soft: #446164;
-  --petrol: #0d3b3d;
-  --petrol-light: #dcebea;
-  --coral: #ff7657;
-  --coral-dark: #e85e40;
-  --cream: #fff9ec;
-  --butter: #f6d77b;
+  --ink: #3f1837;
+  --ink-soft: #685063;
+  --primary: #b82658;
+  --primary-light: #fae5ed;
+  --accent: #d5e84e;
+  --primary-dark: #951c46;
+  --action: #ef5146;
+  --action-dark: #d64036;
+  --background: #ffffff;
+  --accent-light: #eaf3a2;
+  --secondary: #d4ebf8;
   --white: #ffffff;
-  --line: #d8e1dd;
+  --line: #e6dde5;
   --success: #2b8262;
-  --shadow-sm: 0 10px 28px rgba(13, 59, 61, 0.08);
-  --shadow-lg: 0 24px 70px rgba(13, 59, 61, 0.15);
+  --shadow-sm: 0 10px 28px rgba(63, 24, 55, 0.08);
+  --shadow-lg: 0 24px 70px rgba(63, 24, 55, 0.15);
   --radius-sm: 12px;
   --radius-md: 22px;
   --radius-lg: 34px;
@@ -30,7 +33,7 @@ html {
 }
 body {
   margin: 0;
-  background: var(--cream);
+  background: var(--background);
   color: var(--ink);
   font-family: "DM Sans", sans-serif;
   line-height: 1.6;
@@ -110,7 +113,7 @@ p {
   height: 2px;
   margin: 4px 0;
   border-radius: 2px;
-  background: var(--petrol);
+  background: var(--primary);
   transition:
     transform var(--transition),
     opacity var(--transition);
@@ -136,8 +139,8 @@ p {
 }
 .nav-list a:hover,
 .nav-list a[aria-current="page"] {
-  color: var(--petrol);
-  background: var(--petrol-light);
+  color: var(--primary);
+  background: var(--primary-light);
 }
 .button {
   display: inline-flex;
@@ -159,16 +162,16 @@ p {
   transform: translateY(-2px);
 }
 .button-primary {
-  background: var(--coral);
-  color: var(--petrol);
-  box-shadow: 0 8px 20px rgba(255, 118, 87, 0.24);
+  background: var(--primary);
+  color: var(--white);
+  box-shadow: 0 8px 20px rgba(184, 38, 88, 0.16);
 }
 .button-primary:not(:disabled):hover {
-  background: var(--coral-dark);
+  background: var(--primary-dark);
 }
 .button-secondary {
   background: rgba(255, 255, 255, 0.72);
-  color: var(--petrol);
+  color: var(--primary);
   border-color: var(--line);
 }
 .button-secondary:not(:disabled):hover {
@@ -187,7 +190,7 @@ p {
   align-items: center;
   gap: 0.55rem;
   margin-bottom: 0.75rem;
-  color: var(--coral-dark);
+  color: var(--primary-dark);
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -201,7 +204,7 @@ p {
   background: currentColor;
 }
 .eyebrow {
-  color: var(--petrol);
+  color: var(--primary);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -235,6 +238,6 @@ select {
 }
 input:focus,
 select:focus {
-  border-color: var(--coral);
-  box-shadow: 0 0 0 4px rgba(255, 118, 87, 0.15);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(184, 38, 88, 0.15);
 }

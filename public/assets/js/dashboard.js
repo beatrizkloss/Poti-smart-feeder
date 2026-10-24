@@ -34,10 +34,6 @@ const everyDay = form.querySelector("[data-every-day]");
 const dayInputs = [...form.querySelectorAll('[name="dias"]')];
 const weekDays = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
-form.addEventListener("change", () => {
-  dayInputs.forEach((day) => { day.disabled = everyDay.checked; });
-});
-
 const levels = {
   full: "Cheio",
   medium: "Médio",
@@ -47,6 +43,7 @@ const levels = {
 };
 const repetitions = {
   daily: "Todos os dias",
+  // Permite ler horários salvos nos formatos anteriores.
   weekdays: "Dias úteis",
   weekends: "Fim de semana",
 };
@@ -55,12 +52,11 @@ const timeFormat = new Intl.DateTimeFormat("pt-BR", { timeStyle: "short" });
 const weightFormat = new Intl.NumberFormat("pt-BR", {
   maximumFractionDigits: 0,
 });
-const readingMaxAge = 60 * 1000;
-const commandMaxAge = 30 * 1000;
+const readingMaxAge = 60 * 1000; // Bloqueia novos pedidos se a leitura ficar antiga.
+const commandMaxAge = 30 * 1000; // Permite tentar de novo se a placa não assumir o pedido.
 let deviceId;
 let controllerReady = false;
 let lastReading;
-let readingLoaded = false;
 let lastCommand;
 let commandLoaded = false;
 let connected = false;
@@ -71,7 +67,6 @@ let refreshTimer;
 let pageError = "";
 let scheduleRef;
 let schedules = [];
-let scheduleReady = false;
 let savingSchedule = false;
 let scheduleActive = false;
 
@@ -80,6 +75,7 @@ function commandAvailable(command) {
     return true;
   }
 
+  // Um pedido em processamento precisa ser encerrado pela placa.
   return (
     command.status === "pending" && Date.now() - command.requestedAt >= commandMaxAge
   );
@@ -124,7 +120,6 @@ function updateFeedingState() {
   const updatedAt = lastReading?.updatedAt;
   const age = Date.now() - updatedAt;
   const fresh =
-    readingLoaded &&
     age >= 0 &&
     age < readingMaxAge &&
     Object.hasOwn(levels, lastReading?.reservoirLevel);
@@ -161,9 +156,8 @@ function updateFeedingState() {
 // Histórico de liberações confirmadas
 function showHistory(snapshot) {
   historyBody.replaceChildren();
-  const records = [];
-  snapshot.forEach((record) => { records.unshift(record.val()); });
-  records.forEach((record) => {
+  snapshot.forEach((item) => {
+    const record = item.val();
     const servedAt = record.servedAt;
     if (!servedAt) {
       return;
@@ -175,7 +169,7 @@ function showHistory(snapshot) {
       cell.textContent = value;
       row.append(cell);
     });
-    historyBody.append(row);
+    historyBody.prepend(row); // Coloca as liberações mais recentes no início da tabela.
   });
   const hasRows = historyBody.children.length > 0;
   historyTable.hidden = !hasRows;
@@ -185,6 +179,7 @@ function showHistory(snapshot) {
 
 // Dispositivo vinculado e acompanhamento dos dados do Firebase
 onAuthStateChanged(auth, async (user) => {
+  // Encerra as escutas anteriores e limpa os dados ao trocar a sessão.
   stopListeners.forEach((stop) => stop());
   stopListeners = [];
   window.clearInterval(refreshTimer);
@@ -192,7 +187,6 @@ onAuthStateChanged(auth, async (user) => {
   controllerReady = false;
   lastReading = undefined;
   lastCommand = undefined;
-  readingLoaded = false;
   commandLoaded = false;
   connected = false;
   scheduleLoaded = false;
@@ -205,7 +199,6 @@ onAuthStateChanged(auth, async (user) => {
   historyMessage.textContent = "Ainda não há registros";
   scheduleRef = undefined;
   schedules = [];
-  scheduleReady = false;
   scheduleActive = false;
   renderSchedules();
   updateFeedingState();
@@ -215,7 +208,6 @@ onAuthStateChanged(auth, async (user) => {
 
   stopListeners.push(onValue(ref(db, ".info/connected"), (snapshot) => {
     connected = snapshot.val() === true;
-    scheduleReady = connected && scheduleLoaded;
     renderSchedules();
     updateFeedingState();
   }));
@@ -244,11 +236,11 @@ onAuthStateChanged(auth, async (user) => {
     const stopSchedule = onValue(
       scheduleRef,
       (snapshot) => {
-        schedules = snapshot.val()?.entries || [];
-        scheduleActive = snapshot.val()?.active === true;
+        const schedule = snapshot.val();
+        schedules = schedule?.entries || [];
+        scheduleActive = schedule?.active === true;
         scheduleLoaded = true;
-        scheduleReady = connected;
-        if (!scheduleReady) {
+        if (!connected) {
           scheduleFeedback.textContent = "Aguardando confirmação do Firebase…";
         } else if (snapshot.exists()) {
           scheduleFeedback.textContent =
@@ -261,7 +253,7 @@ onAuthStateChanged(auth, async (user) => {
         renderSchedules();
       },
       () => {
-        scheduleReady = false;
+        scheduleLoaded = false;
         scheduleFeedback.textContent =
           "Não foi possível carregar os horários. Recarregue para tentar novamente.";
         renderSchedules();
@@ -285,7 +277,6 @@ onAuthStateChanged(auth, async (user) => {
       readingRef,
       (snapshot) => {
         lastReading = snapshot.val();
-        readingLoaded = true;
         const weightGr = lastReading?.weightGr;
         weight.textContent =
           Number.isFinite(weightGr) && weightGr >= 0 ? `${weightFormat.format(weightGr)} g` : "—";
@@ -321,7 +312,7 @@ onAuthStateChanged(auth, async (user) => {
   }
 });
 
-// Envio do pedido manual, sem confirmar a execução pela placa
+// O clique envia o pedido; a placa confirma a execução e grava o histórico.
 serveButton.addEventListener("click", async () => {
   updateFeedingState();
   if (serveButton.disabled || !auth.currentUser) {
@@ -346,7 +337,9 @@ serveButton.addEventListener("click", async () => {
         status: "pending",
       };
     }, { applyLocally: false });
-    if (!result.committed) throw new Error("Pedido em andamento");
+    if (!result.committed) {
+      throw new Error("Pedido em andamento");
+    }
     if (lastCommand?.requestId !== requestId) {
       commandLoaded = false;
     }
@@ -365,8 +358,9 @@ window.addEventListener("offline", updateFeedingState);
 function renderSchedules() {
   list.replaceChildren();
   const total = schedules.length;
+  const canEdit = connected && scheduleLoaded && !savingSchedule;
   emptyMessage.hidden = total > 0;
-  scheduleSubmit.disabled = !scheduleReady || savingSchedule || total >= 6;
+  scheduleSubmit.disabled = !canEdit || total >= 6;
   summary.textContent = total
     ? `${total} ${total === 1 ? "horário salvo" : "horários salvos"} · ${scheduleActive ? "Ativos" : "Inativos"}`
     : "Defina os horários das refeições";
@@ -384,7 +378,7 @@ function renderSchedules() {
       itemRepeat.textContent = repeatLabel;
       removeButton.type = "button";
       removeButton.textContent = "Remover";
-      removeButton.disabled = !scheduleReady || savingSchedule;
+      removeButton.disabled = !canEdit;
       removeButton.setAttribute(
         "aria-label",
         `Remover horário ${entry.time}, ${repeatLabel}`,
@@ -397,6 +391,10 @@ function renderSchedules() {
     scheduleFeedback.textContent = "É necessário um dispositivo associado à conta.";
   }
 }
+
+form.addEventListener("change", () => {
+  dayInputs.forEach((day) => { day.disabled = everyDay.checked; });
+});
 
 document.querySelector("[data-open-schedule]").addEventListener("click", () => {
   dialog.showModal();
@@ -414,16 +412,17 @@ dialog.addEventListener("click", (event) => {
 });
 
 async function saveSchedule(entry, removing = false) {
-  if (!scheduleRef || !scheduleReady || savingSchedule || !auth.currentUser) {
+  if (!scheduleRef || !connected || !scheduleLoaded || savingSchedule || !auth.currentUser) {
     return;
   }
   savingSchedule = true;
   const uid = auth.currentUser.uid;
-  const ref = scheduleRef;
+  const schedulePath = scheduleRef;
   scheduleFeedback.textContent = "Salvando…";
   renderSchedules();
   try {
-    const result = await runTransaction(ref, (saved) => {
+    // Reconfere duplicatas e limite com a agenda atual do banco.
+    const result = await runTransaction(schedulePath, (saved) => {
       let entries = saved?.entries || [];
       const sameEntry = (item) => item.time === entry.time && item.repeat === entry.repeat
         && JSON.stringify(item.days || []) === JSON.stringify(entry.days || []);
@@ -445,7 +444,9 @@ async function saveSchedule(entry, removing = false) {
         updatedAt: serverTimestamp(),
       };
     }, { applyLocally: false });
-    if (!result.committed) throw new Error("Agenda não confirmada");
+    if (!result.committed) {
+      throw new Error("Agenda não confirmada");
+    }
     if (auth.currentUser?.uid !== uid) {
       return;
     }

@@ -198,6 +198,7 @@ async function savePets(name, removing = false) {
   renderPets();
   petForm.querySelector('[type="submit"]').disabled = true;
   try {
+    // Reconfere os nomes e o limite de dois pets com o perfil atual do banco.
     const result = await runTransaction(profilePath, (profile) => {
       if (!profile) return profile;
       let savedPets = profile.pets || [];

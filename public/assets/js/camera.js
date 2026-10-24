@@ -16,7 +16,7 @@ const dateFormat = new Intl.DateTimeFormat("pt-BR", {
 });
 let stopPhoto;
 let photoUrl;
-let revision = 0;
+let revision = 0; // Identifica quando a foto exibida foi substituída ou apagada.
 
 function clearPhoto(message) {
   revision++;
@@ -64,6 +64,7 @@ async function showPhoto(snapshot, userId) {
     candidate.src = candidateUrl;
     await candidate.decode();
 
+    // Descarta a imagem se a foto ou a conta mudou durante a decodificação.
     if (current !== revision || auth.currentUser?.uid !== userId) {
       URL.revokeObjectURL(candidateUrl);
       return;
