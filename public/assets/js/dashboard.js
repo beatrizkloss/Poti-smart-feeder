@@ -31,8 +31,21 @@ const emptyMessage = document.querySelector("[data-schedule-empty]");
 const summary = document.querySelector("[data-schedule-summary]");
 const scheduleFeedback = document.querySelector("[data-schedule-feedback]");
 const scheduleSubmit = form.querySelector('[type="submit"]');
+const everyDay = form.querySelector("[data-every-day]");
+const dayInputs = [...form.querySelectorAll('[name="dias"]')];
+const weekDays = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
-const levels = { full: "Cheio", medium: "Médio", empty: "Vazio" };
+form.addEventListener("change", () => {
+  dayInputs.forEach((day) => { day.disabled = everyDay.checked; });
+});
+
+const levels = {
+  full: "Cheio",
+  medium: "Médio",
+  low: "Baixo",
+  empty: "Vazio",
+  inconsistent: "Leitura inconsistente",
+};
 const repetitions = {
   daily: "Todos os dias",
   weekdays: "Dias úteis",
@@ -41,7 +54,7 @@ const repetitions = {
 const dateFormat = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short" });
 const timeFormat = new Intl.DateTimeFormat("pt-BR", { timeStyle: "short" });
 const weightFormat = new Intl.NumberFormat("pt-BR", {
-  maximumFractionDigits: 1,
+  maximumFractionDigits: 0,
 });
 const readingMaxAge = 60 * 1000;
 const commandMaxAge = 30 * 1000;
@@ -59,6 +72,7 @@ let scheduleRef;
 let schedules = [];
 let scheduleReady = false;
 let savingSchedule = false;
+let scheduleActive = false;
 
 function commandAvailable(command) {
   if (!command || command.status === "completed" || command.status === "failed") {
@@ -75,16 +89,16 @@ function getAvailabilityMessage() {
     return pageError;
   }
   if (!deviceId) {
-    return "Nenhum dispositivo associado à sua conta.";
+    return "Nenhum comedouro vinculado à sua conta.";
   }
   if (!controllerReady) {
-    return "O acionamento será liberado após configurar a placa.";
+    return "Seu comedouro ainda não está configurado.";
   }
   if (!navigator.onLine) {
-    return "Sem internet. Nenhum novo pedido pode ser enviado.";
+    return "Sem internet. Confira sua conexão.";
   }
   if (sending) {
-    return "Enviando pedido…";
+    return "Enviando…";
   }
   return "";
 }
@@ -92,14 +106,14 @@ function getAvailabilityMessage() {
 function getCommandMessage() {
   switch (lastCommand?.status) {
     case "processing":
-      return "O dispositivo está executando o pedido.";
+      return "Servindo ração…";
     case "pending":
       if (commandAvailable(lastCommand)) {
-        return "Pedido expirado sem confirmação. Confira o pote antes de repetir.";
+        return "Sem resposta do comedouro. Confira o pote antes de tentar de novo.";
       }
-      return "Pedido enviado. Aguardando o dispositivo.";
+      return "Aguardando o comedouro…";
     case "failed":
-      return "O dispositivo informou uma falha. Confira o pote antes de repetir.";
+      return "Não foi possível concluir. Confira o pote antes de tentar de novo.";
     default:
       return "";
   }
@@ -112,14 +126,12 @@ function updateFeedingState() {
     readingFromServer &&
     age >= 0 &&
     age < readingMaxAge &&
-    Number.isFinite(lastReading?.weightGr) &&
-    lastReading.weightGr >= 0 &&
     Object.hasOwn(levels, lastReading?.reservoirLevel);
   let message = getAvailabilityMessage();
   serveButton.disabled =
     Boolean(message) || !fresh || !commandFromServer || !commandAvailable(lastCommand);
 
-  readingTime.textContent = "Sem leitura do dispositivo.";
+  readingTime.textContent = "";
   if (updatedAt) {
     readingTime.textContent =
       `Leitura: ${dateFormat.format(updatedAt)} às ${timeFormat.format(updatedAt)}` +
@@ -132,17 +144,17 @@ function updateFeedingState() {
     return;
   }
   if (!fresh) {
-    commandFeedback.textContent = "Aguardando uma leitura recente para permitir o acionamento.";
+    commandFeedback.textContent = "Aguardando conexão com o comedouro…";
     return;
   }
   if (!commandFromServer) {
-    commandFeedback.textContent = "Confirmando os dados com o Firebase…";
+    commandFeedback.textContent = "Carregando…";
     return;
   }
   commandFeedback.textContent =
     lastCommand?.status === "completed"
-      ? "O dispositivo confirmou a liberação."
-      : "Pronto para enviar um pedido de alimentação.";
+      ? "Alimentação concluída."
+      : "Pronto para servir.";
 }
 
 // Histórico de liberações confirmadas
@@ -154,7 +166,8 @@ function showHistory(snapshot) {
       return;
     }
     const row = document.createElement("tr");
-    [dateFormat.format(servedAt), timeFormat.format(servedAt), "Manual"].forEach((value) => {
+    const type = record.data().type === "scheduled" ? "Agendada" : "Manual";
+    [dateFormat.format(servedAt), timeFormat.format(servedAt), type].forEach((value) => {
       const cell = document.createElement("td");
       cell.textContent = value;
       row.append(cell);
@@ -188,6 +201,7 @@ onAuthStateChanged(auth, async (user) => {
   scheduleRef = undefined;
   schedules = [];
   scheduleReady = false;
+  scheduleActive = false;
   renderSchedules();
   updateFeedingState();
   if (!user) {
@@ -220,12 +234,15 @@ onAuthStateChanged(auth, async (user) => {
       { includeMetadataChanges: true },
       (snapshot) => {
         schedules = snapshot.data()?.entries || [];
+        scheduleActive = snapshot.data()?.active === true;
         scheduleReady = !snapshot.metadata.fromCache && !snapshot.metadata.hasPendingWrites;
         if (!scheduleReady) {
           scheduleFeedback.textContent = "Aguardando confirmação do Firebase…";
         } else if (snapshot.exists()) {
           scheduleFeedback.textContent =
-            "Configuração salva no Firebase; execução automática ainda indisponível.";
+            scheduleActive
+              ? "Horários salvos. O comedouro recebe alterações em até 30 segundos."
+              : "Programação antiga inativa. Adicione um horário para ativá-la.";
         } else {
           scheduleFeedback.textContent = "Nenhum horário salvo.";
         }
@@ -245,10 +262,10 @@ onAuthStateChanged(auth, async (user) => {
     const feedings = query(
       collection(db, "devices", deviceId, "feedings"),
       orderBy("servedAt", "desc"),
-      limit(20),
+      limit(4),
     );
     const onControlError = () => {
-      pageError = "Não foi possível consultar o dispositivo. Recarregue para tentar novamente.";
+      pageError = "Não foi possível conectar ao comedouro. Atualize a página.";
       updateFeedingState();
     };
 
@@ -289,7 +306,7 @@ onAuthStateChanged(auth, async (user) => {
     refreshTimer = window.setInterval(updateFeedingState, 1000);
     updateFeedingState();
   } catch {
-    pageError = "Não foi possível carregar seu Poti. Recarregue para tentar novamente.";
+    pageError = "Não foi possível carregar seu Poti. Atualize a página.";
     updateFeedingState();
   }
 });
@@ -324,7 +341,7 @@ serveButton.addEventListener("click", async () => {
       commandFromServer = false;
     }
   } catch {
-    pageError = "O envio não foi confirmado. Recarregue para conferir o estado do pedido.";
+    pageError = "O pedido não foi confirmado. Atualize a página e confira o pote.";
   } finally {
     sending = false;
     updateFeedingState();
@@ -341,7 +358,7 @@ function renderSchedules() {
   emptyMessage.hidden = total > 0;
   scheduleSubmit.disabled = !scheduleReady || savingSchedule || total >= 6;
   summary.textContent = total
-    ? `${total} ${total === 1 ? "horário salvo" : "horários salvos"} · Ainda não ativos`
+    ? `${total} ${total === 1 ? "horário salvo" : "horários salvos"} · ${scheduleActive ? "Ativos" : "Inativos"}`
     : "Defina os horários das refeições";
   [...schedules]
     .sort((a, b) => a.time.localeCompare(b.time))
@@ -350,14 +367,17 @@ function renderSchedules() {
       const itemTime = document.createElement("strong");
       const itemRepeat = document.createElement("span");
       const removeButton = document.createElement("button");
+      const repeatLabel = entry.repeat === "weekly"
+        ? entry.days.map((day) => weekDays[day]).join(", ")
+        : repetitions[entry.repeat];
       itemTime.textContent = entry.time;
-      itemRepeat.textContent = repetitions[entry.repeat];
+      itemRepeat.textContent = repeatLabel;
       removeButton.type = "button";
       removeButton.textContent = "Remover";
       removeButton.disabled = !scheduleReady || savingSchedule;
       removeButton.setAttribute(
         "aria-label",
-        `Remover horário ${entry.time}, ${repetitions[entry.repeat]}`,
+        `Remover horário ${entry.time}, ${repeatLabel}`,
       );
       removeButton.addEventListener("click", () => saveSchedule(entry, true));
       item.append(itemTime, itemRepeat, removeButton);
@@ -396,7 +416,8 @@ async function saveSchedule(entry, removing = false) {
     await runTransaction(db, async (transaction) => {
       const snapshot = await transaction.get(ref);
       let entries = snapshot.data()?.entries || [];
-      const sameEntry = (item) => item.time === entry.time && item.repeat === entry.repeat;
+      const sameEntry = (item) => item.time === entry.time && item.repeat === entry.repeat
+        && JSON.stringify(item.days || []) === JSON.stringify(entry.days || []);
       if (!removing && entries.some(sameEntry)) {
         throw new Error("Horário repetido");
       }
@@ -411,7 +432,7 @@ async function saveSchedule(entry, removing = false) {
       transaction.set(ref, {
         entries,
         timezone: "America/Sao_Paulo",
-        active: false,
+        active: entries.length > 0 && (!removing || snapshot.data()?.active === true),
         updatedAt: serverTimestamp(),
       });
     });
@@ -419,9 +440,10 @@ async function saveSchedule(entry, removing = false) {
       return;
     }
     scheduleFeedback.textContent =
-      "Horários salvos. A execução automática ainda não está disponível.";
+      "Configuração salva. Aguarde até 30 segundos para o comedouro receber a alteração.";
     if (!removing) {
       form.reset();
+      dayInputs.forEach((day) => { day.disabled = true; });
     }
   } catch {
     scheduleFeedback.textContent =
@@ -437,9 +459,18 @@ form.addEventListener("submit", (event) => {
   const data = new FormData(form);
   const time = String(data.get("horario") || "");
   const repeat = String(data.get("repeticao") || "");
-  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time) || !Object.hasOwn(repetitions, repeat)) {
-    scheduleFeedback.textContent = "Informe um horário e uma repetição válidos.";
+  const days = data.getAll("dias").map(Number);
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time) ||
+      !["daily", "weekly"].includes(repeat) || (repeat === "weekly" && days.length === 0)) {
+    scheduleFeedback.textContent = "Informe o horário e marque pelo menos um dia.";
     return;
   }
-  saveSchedule({ time, repeat });
+  if (repeat === "weekly" && days.length === 7) {
+    scheduleFeedback.textContent = "Para repetir a semana inteira, selecione Todos os dias.";
+    return;
+  }
+  const entry = repeat === "daily"
+    ? { time, repeat: "daily" }
+    : { time, repeat: "weekly", days };
+  saveSchedule(entry);
 });

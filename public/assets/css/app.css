@@ -366,16 +366,64 @@
   gap: 1rem;
 }
 
-.schedule-form label {
+.schedule-form label,
+.schedule-repeat legend {
   color: var(--petrol);
   font-size: 0.82rem;
   font-weight: 700;
 }
 
-.schedule-form input,
-.schedule-form select {
+.schedule-form input[type="time"] {
   display: block;
   margin-top: 0.4rem;
+}
+
+.schedule-repeat {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.schedule-repeat legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+}
+
+.schedule-repeat label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.2rem;
+  cursor: pointer;
+}
+
+.schedule-repeat input {
+  flex-shrink: 0;
+  width: 1rem;
+  min-height: 1rem;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--petrol);
+}
+
+.schedule-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.2rem;
+  margin-top: 0.5rem;
+}
+
+.schedule-days label {
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+}
+
+.schedule-days input:disabled + span {
+  color: var(--ink-soft);
+  opacity: 0.65;
 }
 
 .schedule-form .button {

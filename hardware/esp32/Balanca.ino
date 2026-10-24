@@ -8,6 +8,8 @@ HX711 scale;
 float medida = 0;
 float somaMedidas = 0;
 int quantidadeLeituras = 0;
+bool pesoDisponivel = false;
+unsigned long ultimaLeituraPeso = 0;
 
 void iniciarBalanca() {
   scale.begin(pinDT, pinSCK);
@@ -29,6 +31,8 @@ void lerBalanca() {
 
   if (quantidadeLeituras == 5) {
     medida = somaMedidas / 5;
+    pesoDisponivel = true;
+    ultimaLeituraPeso = millis();
 
     Serial.println(medida, 3);
 

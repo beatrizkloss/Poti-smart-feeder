@@ -76,19 +76,23 @@ service cloud.firestore {
       }
 
       function validSchedule(entry) {
-        return entry is map && entry.keys().hasOnly(['time', 'repeat'])
+        return entry is map && entry.keys().hasOnly(['time', 'repeat', 'days'])
                && entry.time is string
                && entry.time.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$')
-               && entry.repeat in ['daily', 'weekdays', 'weekends'];
+               && (entry.repeat in ['daily', 'weekdays', 'weekends']
+                   || (entry.repeat == 'weekly'
+                       && entry.days is list
+                       && entry.days.size() >= 1 && entry.days.size() <= 6
+                       && entry.days.hasOnly([0, 1, 2, 3, 4, 5, 6])));
       }
 
-      // Configuração salva, mas ainda sem execução automática no protótipo.
+      // Horarios cadastrados pelo tutor e executados pelo ESP32.
       match /settings/schedule {
         allow get: if isOwner() || isController();
         allow create, update: if isOwner()
           && request.resource.data.keys().hasOnly(['entries', 'timezone', 'active', 'updatedAt'])
           && request.resource.data.timezone == 'America/Sao_Paulo'
-          && request.resource.data.active == false
+          && request.resource.data.active is bool
           && request.resource.data.updatedAt == request.time
           && request.resource.data.entries is list
           && request.resource.data.entries.size() <= 6
@@ -142,10 +146,11 @@ service cloud.firestore {
         allow get: if isOwner() || isController();
         allow create, update: if isController()
                               && request.resource.data.keys().hasOnly(['weightGr', 'reservoirLevel', 'updatedAt'])
-                              && request.resource.data.weightGr is number
-                              && request.resource.data.weightGr >= 0
-                              && request.resource.data.weightGr < 100000
-                              && request.resource.data.reservoirLevel in ['full', 'medium', 'empty']
+                              && (request.resource.data.weightGr == null
+                                  || (request.resource.data.weightGr is number
+                                      && request.resource.data.weightGr >= 0
+                                      && request.resource.data.weightGr < 100000))
+                              && request.resource.data.reservoirLevel in ['full', 'medium', 'low', 'empty', 'inconsistent']
                               && request.resource.data.updatedAt == request.time;
       }
 
@@ -176,10 +181,12 @@ service cloud.firestore {
         allow create: if isController()
                       && request.resource.data.keys().hasOnly(['servedAt', 'type'])
                       && request.resource.data.servedAt == request.time
-                      && request.resource.data.type == 'manual'
-                      && getAfter(/databases/$(database)/documents/devices/$(deviceId)/commands/serve).data.requestId == requestId
-                      && getAfter(/databases/$(database)/documents/devices/$(deviceId)/commands/serve).data.status == 'completed'
-                      && getAfter(/databases/$(database)/documents/devices/$(deviceId)/commands/serve).data.updatedAt == request.time;
+                      && ((request.resource.data.type == 'manual'
+                           && getAfter(/databases/$(database)/documents/devices/$(deviceId)/commands/serve).data.requestId == requestId
+                           && getAfter(/databases/$(database)/documents/devices/$(deviceId)/commands/serve).data.status == 'completed'
+                           && getAfter(/databases/$(database)/documents/devices/$(deviceId)/commands/serve).data.updatedAt == request.time)
+                          || (request.resource.data.type == 'scheduled'
+                              && requestId.matches('^auto-[0-9]{12}$')));
       }
     }
 

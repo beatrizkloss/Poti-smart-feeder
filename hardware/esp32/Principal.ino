@@ -1,4 +1,9 @@
+#define ENABLE_USER_AUTH
+#define ENABLE_FIRESTORE
+
+#include <FirebaseClient.h>
 #include <WiFi.h>
+#include <ArduinoJson.h>
 
 unsigned long ultimaAtualizacao = 0;
 const unsigned long intervaloAtualizacao = 1000;
@@ -16,14 +21,6 @@ void setup() {
 void loop() {
   atualizarAlimentacao();
 
-  if (Serial.available() > 0) {
-    char comando = Serial.read();
-
-    if (comando == 'a') {
-      iniciarAlimentacao(2000);
-    }
-  }
-
   lerBalanca();
 
   unsigned long agora = millis();
@@ -40,4 +37,6 @@ void loop() {
       Serial.println("Conectando ao Wi-Fi...");
     }
   }
+
+  atualizarConexao();
 }

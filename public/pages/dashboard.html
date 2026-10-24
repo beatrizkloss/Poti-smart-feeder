@@ -92,7 +92,7 @@
               <small>agora</small>
             </button>
             <p class="command-feedback" data-command-feedback role="status" aria-live="polite">
-              Carregando dispositivo…
+              Carregando seu comedouro…
             </p>
           </div>
 
@@ -108,7 +108,7 @@
                 <strong data-feed-weight>—</strong>
               </div>
             </div>
-            <p class="reading-time" data-reading-time>Sem leitura do dispositivo.</p>
+            <p class="reading-time" data-reading-time></p>
           </div>
         </section>
 
@@ -152,20 +152,32 @@
           </button>
         </header>
 
-        <p class="schedule-note">Salve até 6 horários, no fuso de Brasília. A execução automática ainda não está disponível no dispositivo.</p>
+        <p class="schedule-note">Adicionar um horário ativa a programação salva. Remover cancela aquele horário. Use o fuso de Brasília e mantenha o comedouro ligado e conectado ao Wi-Fi. Alterações são recebidas em até 30 segundos.</p>
         <form class="schedule-form" data-schedule-form>
           <label>
             Horário
             <input type="time" name="horario" required />
           </label>
-          <label>
-            Repetir
-            <select name="repeticao">
-              <option value="daily">Todos os dias</option>
-              <option value="weekdays">Dias úteis</option>
-              <option value="weekends">Fim de semana</option>
-            </select>
-          </label>
+          <fieldset class="schedule-repeat">
+            <legend>Repetir</legend>
+            <label>
+              <input type="radio" name="repeticao" value="daily" data-every-day checked />
+              Todos os dias
+            </label>
+            <label>
+              <input type="radio" name="repeticao" value="weekly" />
+              Escolher dias
+            </label>
+            <div class="schedule-days">
+              <label><input type="checkbox" name="dias" value="0" aria-label="Domingo" disabled /><span>Dom</span></label>
+              <label><input type="checkbox" name="dias" value="1" aria-label="Segunda-feira" disabled /><span>Seg</span></label>
+              <label><input type="checkbox" name="dias" value="2" aria-label="Terça-feira" disabled /><span>Ter</span></label>
+              <label><input type="checkbox" name="dias" value="3" aria-label="Quarta-feira" disabled /><span>Qua</span></label>
+              <label><input type="checkbox" name="dias" value="4" aria-label="Quinta-feira" disabled /><span>Qui</span></label>
+              <label><input type="checkbox" name="dias" value="5" aria-label="Sexta-feira" disabled /><span>Sex</span></label>
+              <label><input type="checkbox" name="dias" value="6" aria-label="Sábado" disabled /><span>Sáb</span></label>
+            </div>
+          </fieldset>
           <button class="button button-primary" type="submit" disabled>
             Adicionar horário
           </button>

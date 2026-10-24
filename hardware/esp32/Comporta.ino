@@ -2,10 +2,11 @@
 
 Servo servo;
 
-int anguloAberto = 38;
-int anguloFechado = 69;
+int anguloAberto = 45;
+int anguloFechado = 77;
 
 bool alimentando = false;
+bool cicloConcluido = false;
 unsigned long inicioAlimentacao = 0;
 unsigned long tempoAlimentacao = 0;
 
@@ -28,6 +29,7 @@ bool iniciarAlimentacao(unsigned long duracao) {
   }
 
   tempoAlimentacao = duracao;
+  cicloConcluido = false;
   abrirComporta();
 
   inicioAlimentacao = millis();
@@ -42,5 +44,6 @@ void atualizarAlimentacao() {
 
     fecharComporta();
     alimentando = false;
+    cicloConcluido = true;
   }
 }
