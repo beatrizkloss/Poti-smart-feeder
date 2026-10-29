@@ -104,39 +104,22 @@ function updateHomeHeader(user) {
   panelLinks.forEach((link) => {
     link.href = user ? "pages/dashboard.html" : "pages/login.html";
   });
-
-  if (user) {
-    accountLinks.forEach((link) => {
-      link.textContent = "Minha conta";
-      link.href = "pages/dashboard.html";
-    });
-    secondaryLinks.forEach((link) => {
-      link.textContent = "Sair";
-      link.href = "#";
-      link.dataset.homeLogout = "";
-    });
-    dashboardLinks.forEach((link) => {
-      link.href = "pages/dashboard.html";
-      link.firstChild.textContent = "Acessar painel ";
-    });
-    return;
-  }
-
   accountLinks.forEach((link) => {
-    link.textContent = "Criar conta";
-    link.href = "pages/cadastro.html";
+    link.textContent = user ? "Minha conta" : "Criar conta";
+    link.href = user ? "pages/dashboard.html" : "pages/cadastro.html";
   });
   secondaryLinks.forEach((link) => {
-    link.textContent = "Entrar";
-    link.href = "pages/login.html";
-    delete link.dataset.homeLogout;
+    link.textContent = user ? "Sair" : "Entrar";
+    link.href = user ? "#" : "pages/login.html";
+    if (user) {
+      link.dataset.homeLogout = "";
+    } else {
+      delete link.dataset.homeLogout;
+    }
   });
   dashboardLinks.forEach((link) => {
-    const isTextLink = link.classList.contains("text-link");
-    link.href = isTextLink ? "pages/login.html" : "pages/cadastro.html";
-    link.firstChild.textContent = isTextLink
-      ? "Entrar para acessar o painel "
-      : "Conectar meu Poti ";
+    link.href = user ? "pages/dashboard.html" : "pages/cadastro.html";
+    link.firstChild.textContent = user ? "Acessar painel " : "Conectar meu Poti ";
   });
 }
 

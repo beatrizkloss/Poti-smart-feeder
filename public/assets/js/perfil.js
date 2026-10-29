@@ -46,7 +46,7 @@ function renderPets() {
     remove.type = "button";
     remove.textContent = "Remover";
     remove.setAttribute("aria-label", `Remover ${name}`);
-    remove.disabled = saving;
+    remove.disabled = !profileRef || saving;
     remove.addEventListener("click", () => {
       if (window.confirm(`Remover ${name} dos seus pets?`)) {
         savePets(name, true);
@@ -200,7 +200,7 @@ async function savePets(name, removing = false) {
   try {
     // Reconfere os nomes e o limite de dois pets com o perfil atual do banco.
     const result = await runTransaction(profilePath, (profile) => {
-      if (!profile) return profile;
+      if (!profile) return;
       let savedPets = profile.pets || [];
       if (removing) {
         savedPets = savedPets.filter((pet) => pet !== name);

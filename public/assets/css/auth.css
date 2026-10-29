@@ -25,15 +25,14 @@
   bottom: -100px;
   border: 55px solid rgba(48, 43, 49, 0.04);
   border-radius: 50%;
-  opacity: 1;
 }
-.auth-aside .site-logo {
+.auth-aside .site-logo,
+.auth-message,
+.auth-footnote {
   position: relative;
   z-index: 1;
 }
 .auth-message {
-  position: relative;
-  z-index: 1;
   max-width: 520px;
 }
 .auth-message span {
@@ -55,8 +54,6 @@
   color: var(--ink-soft);
 }
 .auth-footnote {
-  position: relative;
-  z-index: 1;
   margin: 0;
   color: var(--ink-soft);
   font-size: 0.75rem;

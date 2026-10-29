@@ -29,7 +29,7 @@
     backdrop-filter: none;
   }
 
-  .menu-button {
+  .site-header .menu-button {
     display: block;
     justify-self: end;
     z-index: 2;
@@ -114,7 +114,7 @@
     grid-template-columns: auto auto;
   }
 
-  .menu-button {
+  .site-header .menu-button {
     grid-column: 2;
   }
 
@@ -265,10 +265,6 @@
     padding: 64px 0;
   }
 
-  .access-section::before {
-    background: rgba(36, 33, 38, 0.72);
-  }
-
   .access-content {
     min-height: 620px;
     align-items: end;
@@ -334,8 +330,6 @@
 
 @media (max-width: 760px) {
   .app-header {
-    position: sticky;
-    top: 0;
     z-index: 50;
     background: var(--surface);
     backdrop-filter: none;
@@ -343,7 +337,6 @@
 
   .app-header .container {
     min-height: 66px;
-    display: grid;
     grid-template-columns: auto auto;
     padding-block: 0.65rem;
   }

@@ -4,7 +4,6 @@
   --ink: #302b31;
   --ink-soft: #68636a;
   --primary: #63344f;
-  --primary-light: #f0edf1;
   --accent: #d5e84e;
   --primary-dark: #462238;
   --action: #e52b37;
@@ -48,9 +47,7 @@ a {
   text-decoration: none;
 }
 button,
-input,
-select,
-textarea {
+input {
   font: inherit;
 }
 button,
@@ -220,11 +217,7 @@ p {
   font-size: 0.88rem;
   font-weight: 700;
 }
-.form-group small {
-  color: var(--ink-soft);
-}
-input,
-select {
+input {
   width: 100%;
   min-height: 50px;
   padding: 0.78rem 0.95rem;
@@ -237,8 +230,7 @@ select {
     border-color var(--transition),
     box-shadow var(--transition);
 }
-input:focus,
-select:focus {
+input:focus {
   border-color: var(--ink);
   box-shadow: 0 0 0 4px rgba(30, 27, 32, 0.1);
 }

@@ -39,7 +39,6 @@ body {
   left: 8%;
   border-radius: 50%;
   background: var(--secondary);
-  opacity: 1;
   filter: blur(1px);
 }
 .hero-content {

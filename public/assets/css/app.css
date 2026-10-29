@@ -115,6 +115,7 @@
 .device-dot {
   width: 9px;
   height: 9px;
+  margin: 0.8rem 0.4rem 0 0;
   border-radius: 50%;
   background: #99949c;
   box-shadow: 0 0 0 5px rgba(153, 148, 156, 0.15);
@@ -331,18 +332,18 @@
   backdrop-filter: blur(3px);
 }
 
-.schedule-modal {
+.modal-content {
   padding: 1.8rem;
 }
 
-.schedule-modal header {
+.modal-content header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
 }
 
-.schedule-modal h2 {
+.modal-content h2 {
   margin: 0.25rem 0 1.4rem;
   color: var(--primary-dark);
   font-size: 2rem;
@@ -496,15 +497,16 @@
   font-size: 1.8rem;
 }
 
+.camera-container,
+.profile-container {
+  max-width: 1020px;
+}
+
 [hidden] {
   display: none !important;
 }
 
 /* Página da câmera */
-.camera-container {
-  max-width: 1020px;
-}
-
 .camera-card {
   margin-top: 0;
 }
@@ -568,10 +570,6 @@
 }
 
 /* Página de perfil */
-.profile-container {
-  max-width: 1020px;
-}
-
 .profile-page-header {
   margin-bottom: 1.3rem;
 }
@@ -621,10 +619,6 @@
 
 .card-heading h2 {
   margin-top: 0.2rem;
-}
-
-.device-dot {
-  margin: 0.8rem 0.4rem 0 0;
 }
 
 .profile-data {
@@ -677,11 +671,6 @@
 
 .pets-empty strong {
   color: var(--ink);
-}
-
-.pets-empty p {
-  margin: 0.15rem 0 0;
-  font-size: 0.85rem;
 }
 
 .profile-note,
