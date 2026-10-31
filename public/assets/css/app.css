@@ -479,7 +479,6 @@
   cursor: pointer;
 }
 
-.camera-card,
 .profile-summary,
 .account-card {
   margin-top: 1rem;
@@ -490,14 +489,12 @@
   box-shadow: var(--shadow-sm);
 }
 
-.camera-card h2,
 .account-card h2 {
   margin: 0.3rem 0;
   color: var(--primary-dark);
   font-size: 1.8rem;
 }
 
-.camera-container,
 .profile-container {
   max-width: 1020px;
 }
@@ -506,67 +503,11 @@
   display: none !important;
 }
 
-/* Página da câmera */
-.camera-card {
-  margin-top: 0;
-}
-
-.camera-card-heading,
 .card-heading {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-}
-
-.camera-card-heading p {
-  margin: 0;
-}
-
-.camera-frame {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  min-height: 360px;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 0.45rem;
-  margin-top: 1.5rem;
-  border-radius: 18px;
-  background: #3f1837;
-  color: var(--white);
-  text-align: center;
-  overflow: hidden;
-}
-
-.camera-placeholder {
-  display: grid;
-  justify-items: center;
-  gap: 0.45rem;
-  padding: 1rem;
-}
-
-.camera-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.camera-frame strong {
-  font-size: 1rem;
-}
-
-.camera-frame span:last-child {
-  color: #d3d0d6;
-  font-size: 0.82rem;
-}
-
-.camera-placeholder-icon {
-  margin-bottom: 0.5rem;
-  color: var(--action);
-  font-size: 3.5rem;
 }
 
 /* Página de perfil */

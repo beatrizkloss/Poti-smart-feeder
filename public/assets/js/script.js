@@ -153,7 +153,7 @@ const resetButton = document.querySelector("[data-reset-password]");
 let isSubmitting = false;
 const urlParameters = new URLSearchParams(window.location.search);
 let destination = urlParameters.get("returnTo");
-if (!["dashboard.html", "camera.html", "perfil.html"].includes(destination)) {
+if (!["dashboard.html", "perfil.html"].includes(destination)) {
   destination = "dashboard.html";
 }
 

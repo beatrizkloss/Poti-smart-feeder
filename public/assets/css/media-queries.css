@@ -440,18 +440,6 @@
     padding: 1.5rem;
   }
 
-  .camera-card {
-    padding: 1rem;
-  }
-
-  .camera-card-heading {
-    padding: 0.4rem 0.3rem 0;
-  }
-
-  .camera-frame {
-    min-height: 300px;
-  }
-
   .profile-summary {
     grid-template-columns: auto 1fr;
   }
@@ -477,14 +465,8 @@
     padding: 1.25rem;
   }
 
-  .camera-card-heading,
   .card-heading {
     flex-direction: column;
-  }
-
-  .camera-frame {
-    min-height: 235px;
-    aspect-ratio: auto;
   }
 
   .profile-summary {

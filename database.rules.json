@@ -36,7 +36,7 @@
     "devices": {
       "$device": {
         "info": {
-          ".read": "(auth != null && auth.uid === root.child('devices').child($device).child('info').child('ownerUid').val()) || (auth != null && auth.uid === root.child('devices').child($device).child('info').child('controllerUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('ownerUid').val()) || (auth != null && auth.uid === root.child('devices').child($device).child('info').child('cameraUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('ownerUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('controllerUid').val())"
+          ".read": "(auth != null && auth.uid === root.child('devices').child($device).child('info').child('ownerUid').val()) || (auth != null && auth.uid === root.child('devices').child($device).child('info').child('controllerUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('ownerUid').val())"
         },
         "readings": {
           "current": {
@@ -135,22 +135,6 @@
               ".validate": "newData.val() === 'manual' || newData.val() === 'scheduled'"
             },
             "servedAt": {
-              ".validate": "newData.isNumber() && newData.val() === now"
-            },
-            "$other": {
-              ".validate": false
-            }
-          }
-        },
-        "photos": {
-          "latest": {
-            ".read": "auth != null && auth.uid === root.child('devices').child($device).child('info').child('ownerUid').val()",
-            ".write": "(auth != null && auth.uid === root.child('devices').child($device).child('info').child('cameraUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('ownerUid').val() && auth.uid !== root.child('devices').child($device).child('info').child('controllerUid').val()) && newData.exists() && (!data.exists() || data.child('receivedAt').val() <= now - 30000)",
-            ".validate": "newData.hasChildren(['jpeg','receivedAt'])",
-            "jpeg": {
-              ".validate": "newData.isString() && newData.val().length >= 8 && newData.val().length <= 204800"
-            },
-            "receivedAt": {
               ".validate": "newData.isNumber() && newData.val() === now"
             },
             "$other": {

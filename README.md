@@ -5,7 +5,7 @@ controlar a alimentação dos seus animais à distância.
 
 O projeto reúne um dispositivo físico e uma interface web. Pelo site, o usuário
 poderá consultar a quantidade de ração no pote e no reservatório, servir uma
-refeição, organizar horários e acompanhar o animal pela câmera.
+refeição e organizar horários.
 
 ## Funcionalidades
 
@@ -14,7 +14,6 @@ refeição, organizar horários e acompanhar o animal pela câmera.
 - Acompanhamento da ração disponível;
 - Histórico de refeições;
 - Organização de horários;
-- Área de câmera;
 - Perfil do usuário e cadastro de pets.
 
 ## Tecnologias
