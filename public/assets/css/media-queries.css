@@ -222,8 +222,7 @@
 
   .prototype-card {
     width: min(82%, 310px);
-    min-height: 255px;
-    padding: 1.5rem;
+    height: 255px;
   }
 
   .stage-tag {

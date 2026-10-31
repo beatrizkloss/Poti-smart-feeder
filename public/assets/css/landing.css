@@ -138,30 +138,11 @@ body {
 }
 .prototype-card {
   width: min(76%, 340px);
-  min-height: 320px;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 0.75rem;
-  padding: 2rem;
-  border: 1px solid transparent;
+  height: 320px;
+  object-fit: contain;
+  padding: 1rem;
   border-radius: 30px;
   background: var(--primary);
-  color: var(--white);
-  text-align: center;
-  backdrop-filter: blur(8px);
-}
-.prototype-card svg {
-  width: 118px;
-  color: var(--accent);
-}
-.prototype-card strong {
-  font-family: "Fraunces", serif;
-  font-size: 1.35rem;
-}
-.prototype-card span {
-  color: #ecdee5;
-  font-size: 0.87rem;
 }
 .stage-tag {
   position: absolute;
@@ -242,27 +223,14 @@ body {
   border-radius: 50%;
   background: var(--accent-light);
 }
-.photo-slot-content {
-  position: relative;
+.product-photo-slot > img {
+  position: absolute;
+  inset: 0;
   z-index: 1;
-  display: grid;
-  justify-items: center;
-  gap: 0.65rem;
-  color: var(--ink);
-  text-align: center;
-}
-.photo-slot-content img {
-  width: 68px;
-  margin-bottom: 0.5rem;
-}
-.photo-slot-content strong {
-  font-family: "Fraunces", serif;
-  font-size: 1.65rem;
-}
-.photo-slot-content span {
-  max-width: 270px;
-  color: var(--ink-soft);
-  font-size: 0.88rem;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 48%;
 }
 .experience-copy h2 {
   max-width: 520px;
