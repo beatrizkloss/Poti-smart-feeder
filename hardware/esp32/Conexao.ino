@@ -3,12 +3,12 @@
 #include <math.h>
 
 // DADOS DE CONEXÃO
-const char* nomeRede = "SEU_WIFI"; // PREENCHER SOMENTE NA CÓPIA USADA NA PLACA.
+const char* nomeRede = "SEU_WIFI";
 const char* senhaRede = "SUA_SENHA";
 const char* chaveApi = "SUA_API_KEY_FIREBASE";
 const char* emailFirebase = "poti-001@dispositivos.invalid";
 const char* senhaFirebase = "SUA_SENHA_FIREBASE";
-const char* urlBanco = "URL_DO_REALTIME_DATABASE"; // PREENCHER SOMENTE NA CÓPIA USADA NA PLACA.
+const char* urlBanco = "URL_DO_REALTIME_DATABASE";
 
 extern String nivelReservatorio;
 

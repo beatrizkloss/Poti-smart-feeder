@@ -3,6 +3,8 @@
 O Poti é um comedouro inteligente criado para ajudar tutores a acompanhar e
 controlar a alimentação dos seus animais à distância.
 
+Site: [poti-comedouro.web.app](https://poti-comedouro.web.app).
+
 O projeto reúne um dispositivo físico e uma interface web. Pelo site, o usuário
 poderá consultar a quantidade de ração no pote e no reservatório, servir uma
 refeição e organizar horários.

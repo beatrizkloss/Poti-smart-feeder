@@ -13,7 +13,7 @@ unsigned long ultimaLeituraPeso = 0;
 
 void iniciarBalanca() { // PREPARA O HX711 E DEFINE O ZERO DA MEDIÇÃO.
   scale.begin(pinDT, pinSCK);
-  scale.set_scale(-391893); // APLICA O FATOR OBTIDO NA CALIBRAÇÃO DA MONTAGEM.
+  scale.set_scale(-381821); // APLICA O FATOR OBTIDO NA CALIBRAÇÃO DA MONTAGEM.
 
   delay(2000); // AGUARDA DOIS SEGUNDOS ANTES DE DEFINIR O ZERO.
   scale.tare(); // CONSIDERA O POTE VAZIO COMO ZERO NESTA INICIALIZAÇÃO.

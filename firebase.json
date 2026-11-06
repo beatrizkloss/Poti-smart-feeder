@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "poti-comedouro",
     "public": "public",
     "ignore": [
       "firebase.json",
