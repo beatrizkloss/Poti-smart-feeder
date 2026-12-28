@@ -9,17 +9,8 @@ public/assets/js/firebase-config.js
 *.pem
 *.key
 
-# Registro local de desenvolvimento do TCC
-/REGISTRO_DESENVOLVIMENTO_POTI.txt
-/REGISTRO_TESTES_POTI.txt
-
-# Testes locais
-/tests/
-/hardware/testes/
-
 # Dependências, builds e arquivos temporários
 node_modules/
-dist/
 build/
 .firebase/
 firebase-debug.log*
